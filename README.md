@@ -1,10 +1,13 @@
-# LogFit — Personal Performance OS
+# My Fitness App
 
-LogFit is a full-stack personal performance OS built with Next.js, Supabase, and
-Tailwind CSS. It turns everyday training, body progress, recovery, habits, and
-nutrition into one focused system that helps users stay consistent over the long
-term. A native mobile companion (Expo) syncs Apple Health and Android Health
-Connect data back into the same account.
+My Fitness App is a personal workout assistant built with Next.js, Supabase,
+and Tailwind CSS. Plan your next session, track sets as you train, and see how
+your workouts are progressing. Nutrition, habits, and recovery tools support
+that routine. The Expo companion syncs Apple Health and Android Health Connect
+data to the same account.
+
+Previously named LogFit. The current app and screenshots may still show the
+previous name while the redesign is in progress.
 
 Live demo: https://fitness.weblytics.co.za
 
@@ -12,7 +15,7 @@ Repository: https://github.com/HenryG-code/MyFitnessApp
 
 ## Overview
 
-LogFit is organised into two areas:
+The current app is organised into two areas:
 
 - **Perform** — the daily performance loop: a Command Centre dashboard, guided
   Workout Mode, a body-intelligence muscle map, progress trends, and a weekly
@@ -30,19 +33,19 @@ Portfolio screenshots are stored in `public/screenshots/`.
 
 | Command Centre | Workout Mode |
 | --- | --- |
-| ![LogFit dashboard](public/screenshots/dashboard.png) | ![LogFit workout tracker](public/screenshots/workouts.png) |
+| ![My Fitness App dashboard](public/screenshots/dashboard.png) | ![My Fitness App workout tracker](public/screenshots/workouts.png) |
 
 | Recipes | Meal Planner |
 | --- | --- |
-| ![LogFit healthy recipes](public/screenshots/recipes.png) | ![LogFit meal planner](public/screenshots/meal-planner.png) |
+| ![My Fitness App healthy recipes](public/screenshots/recipes.png) | ![My Fitness App meal planner](public/screenshots/meal-planner.png) |
 
 | Grocery List | Training Plan |
 | --- | --- |
-| ![LogFit grocery list](public/screenshots/grocery-list.png) | ![LogFit suggested training plan](public/screenshots/training-plan.png) |
+| ![My Fitness App grocery list](public/screenshots/grocery-list.png) | ![My Fitness App suggested training plan](public/screenshots/training-plan.png) |
 
 | Login | Register |
 | --- | --- |
-| ![LogFit login screen](public/screenshots/login.png) | ![LogFit register screen](public/screenshots/register.png) |
+| ![My Fitness App login screen](public/screenshots/login.png) | ![My Fitness App register screen](public/screenshots/register.png) |
 
 Additional screenshot placeholders to capture later:
 
@@ -126,7 +129,7 @@ Recommended capture flow:
 
 ## Architecture Overview
 
-LogFit uses the Next.js App Router for public auth routes (`/login`,
+My Fitness App uses the Next.js App Router for public auth routes (`/login`,
 `/register`) and protected app routes. Shared UI lives in `components/`, while
 feature-specific query helpers, types, static data, and browser-storage
 utilities live under `src/lib/`.
@@ -200,7 +203,7 @@ source of truth going forward.
 
 ## Flexible Daily Habits
 
-The Habits page supports user-created habits in addition to the default LogFit
+The Habits page supports user-created habits in addition to the default My Fitness App
 routine. Each user gets default habit definitions on first visit, can add custom
 habits, edit custom habit names/descriptions, hide habits they do not want, and
 track completions per habit per day.
@@ -256,7 +259,7 @@ alter table public.habit_completions enable row level security;
 
 ## User Preferences Sync
 
-LogFit stores long-term preferences in the `user_preferences` table so key
+My Fitness App stores long-term preferences in the `user_preferences` table so key
 settings can follow the user across devices.
 
 Synced preferences include:
@@ -490,7 +493,7 @@ device for real health-platform data.
 
 ## Deployment
 
-LogFit is designed for Vercel Hobby hosting and Supabase Free.
+My Fitness App is designed for Vercel Hobby hosting and Supabase Free.
 
 Vercel steps:
 
@@ -515,15 +518,14 @@ Production URLs:
 - `https://fitness.weblytics.co.za/auth/callback`
 - `https://fitness.weblytics.co.za/dashboard`
 
-Payment note: the Settings support card uses external links only. LogFit does
+Payment note: the Settings support card uses external links only. My Fitness App does
 not load PayPal or Yoco SDKs, process payments internally, collect card details,
 store payment information, or run payment webhooks.
 
 ## PWA Install Support
 
-LogFit includes a web app manifest and install metadata so supported browsers
-can install it without an app store. The Settings page includes an Install
-LogFit card with an `Install app` button where the browser exposes the install
+My Fitness App includes a web app manifest and install metadata so supported browsers
+can install it without an app store. The Settings page includes an installation card with an `Install app` button where the browser exposes the install
 prompt, plus manual instructions for browsers that do not.
 
 - Android: Chrome menu > Install app or Add to Home Screen.
@@ -537,13 +539,13 @@ prompt, plus manual instructions for browsers that do not.
 
 ## Notifications
 
-LogFit includes opt-in notification preferences in Settings. Users can request
+My Fitness App includes opt-in notification preferences in Settings. Users can request
 browser notification permission, choose reminder categories, set a preferred
 time, configure a two-to-fourteen-day training inactivity threshold, disable
 reminders, and send a test notification.
 
 - Preferences are stored on the device and synced to the signed-in account.
-- While LogFit is open, a private coordinator checks for inactivity at the
+- While My Fitness App is open, a private coordinator checks for inactivity at the
   preferred reminder time and sends at most one comeback message per day.
 - Background delivery uses `public/notification-sw.js`, VAPID web-push keys,
   the `push_subscriptions` table in `supabase/schema.sql`, and the protected
@@ -567,7 +569,7 @@ characters, and redeploy.
 
 ## Sharing
 
-Settings includes a Share LogFit card. It uses the device-native share sheet
+Settings includes an app-sharing card. It uses the device-native share sheet
 when available and provides direct WhatsApp, Telegram, SMS, email, and copy-link
 fallbacks.
 
