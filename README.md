@@ -1,89 +1,49 @@
-# LogFit — Personal Performance OS
+# My Fitness App
 
-LogFit is a full-stack personal performance OS built with Next.js, Supabase, and
-Tailwind CSS. It turns everyday training, body progress, recovery, habits, and
-nutrition into one focused system that helps users stay consistent over the long
-term. A native mobile companion (Expo) syncs Apple Health and Android Health
-Connect data back into the same account.
+My Fitness App is a personal workout assistant built with Next.js, Supabase, and
+Tailwind CSS. It helps you decide what to train next, log sets during the
+session, and see what you did last time. The Expo companion syncs Apple Health
+and Android Health Connect data to the same account.
 
-Live demo: https://fitness.weblytics.co.za
-
-Repository: https://github.com/HenryG-code/MyFitnessApp
-
-## Overview
-
-LogFit is organised into two areas:
-
-- **Perform** — the daily performance loop: a Command Centre dashboard, guided
-  Workout Mode, a body-intelligence muscle map, progress trends, and a weekly
-  report.
-- **Lifestyle** — supporting tools: weight tracking, flexible habits, recipes,
-  meal planning, grocery lists, and suggested training plans.
-
-All performance insights are deterministic calculations from the user's own
-activity. No AI, paid recipe/grocery APIs, payment SDKs, or scraping workflows
-are used, and guidance is framed as fitness support, not medical advice.
+[Live web app](https://fitness.weblytics.co.za) ·
+[GitHub repository](https://github.com/HenryG-code/MyFitnessApp)
 
 ## Screenshots
 
-Portfolio screenshots are stored in `public/screenshots/`.
+The screenshots show the redesigned web app with synthetic workout history.
 
-| Command Centre | Workout Mode |
+| Today on a phone | Guided Workout Mode on a phone |
 | --- | --- |
-| ![LogFit dashboard](public/screenshots/dashboard.png) | ![LogFit workout tracker](public/screenshots/workouts.png) |
+| <img src="public/screenshots/today-phone.png" width="320" alt="Today screen with the next workout, last session and Start workout button"> | <img src="public/screenshots/workout-phone.png" width="320" alt="Guided Workout Mode with the current set, last performance and weight and rep controls"> |
 
-| Recipes | Meal Planner |
-| --- | --- |
-| ![LogFit healthy recipes](public/screenshots/recipes.png) | ![LogFit meal planner](public/screenshots/meal-planner.png) |
+[Today on desktop](public/screenshots/today-desktop.png) ·
+[Workout Mode on desktop](public/screenshots/workout-desktop.png) ·
+[Progress on desktop](public/screenshots/progress-desktop.png) ·
+[More on desktop](public/screenshots/more-desktop.png)
 
-| Grocery List | Training Plan |
-| --- | --- |
-| ![LogFit grocery list](public/screenshots/grocery-list.png) | ![LogFit suggested training plan](public/screenshots/training-plan.png) |
+## Find your way around
 
-| Login | Register |
-| --- | --- |
-| ![LogFit login screen](public/screenshots/login.png) | ![LogFit register screen](public/screenshots/register.png) |
+- **Today (`/dashboard`)** shows the next session, the last time you trained it,
+  and one button to start or resume. If you have no plan, it opens Quick log.
+- **Train (`/workouts`)** brings guided Workout Mode, Quick log, workout
+  history, training plans, the running coach, warm-ups, and the rest timer
+  together.
+- **Progress (`/progress`)** groups training trends, readiness and consistency,
+  the body and muscle map, weekly reports, and the full weight tracker.
+- **More (`/more`)** links to recipes, the meal planner, the grocery list,
+  habits, recovery tools, settings, and Connected Health.
 
-Additional screenshot placeholders to capture later:
-
-- `public/screenshots/body.png`
-- `public/screenshots/progress.png`
-- `public/screenshots/report.png`
-- `public/screenshots/weight.png`
-- `public/screenshots/habits.png`
-- `public/screenshots/settings.png`
-
-Recommended capture flow:
-
-1. Deploy the app or run it locally with `npm run dev`.
-2. Log in with a demo Supabase account.
-3. Seed a few safe demo entries for weight, habits, and workouts.
-4. Capture each page at the same desktop width, then repeat a few mobile shots
-   if desired.
-5. Save screenshots with consistent lowercase kebab-case filenames.
-
-## Perform Screens
-
-- **Today (`/dashboard`)** — the Command Centre. A readiness ring, today's
-  mission, training streak, weekly load, weekly consistency, and nutrition
-  macros. When Connected Health data exists, the strip swaps in Steps and Sleep.
-- **Train (`/workouts`)** — workout history and manual logging, plus a live
-  guided **Workout Mode** at `/workouts/live` that records a per-set breakdown.
-- **Body (`/body`)** — Body Intelligence, an interactive 3D body model
-  (three.js metaballs with matcap shading) that tints muscle groups by
-  training state; drag to spin, tap a muscle for detail. Falls back to an
-  SVG muscle map when WebGL is unavailable.
-- **Progress (`/progress`)** — long-term journey trends across weight, training,
-  habits, and consistency.
-- **Report (`/report`)** — a deterministic weekly report summarising the week's
-  activity and momentum.
+You can pause a guided workout and resume from Today while its browser tab
+stays open. Save the workout before reloading or closing the tab.
 
 ## Features
 
 - Supabase email/password authentication with protected app routes.
-- Command Centre dashboard with readiness scoring, daily mission, training
-  streak, weekly load classification, consistency, and nutrition macros.
-- Guided live Workout Mode with per-set logging and a built-in rest timer.
+- Today with a direct start or resume action and previous-session context.
+- Progress with readiness scoring, training streak, weekly load, consistency,
+  and nutrition summaries.
+- Guided Workout Mode with per-set entry and editing, previous exercise
+  performance, and a built-in rest timer.
 - Body Intelligence SVG muscle map driven by recent workout history.
 - Progress and weekly report screens powered entirely by user activity.
 - Weight Tracker CRUD with stats and charting, plus profile goal weight.
@@ -100,9 +60,9 @@ Recommended capture flow:
   rate with a manual-habit fallback.
 - Settings with real profile data, avatar uploads, privacy notes, logout, and
   quick links.
-- Responsive desktop sidebar (Perform + Lifestyle groups) and a five-item mobile
-  bottom nav with a lifestyle menu sheet for secondary tools.
-- Dark, screenshot-ready `lf-*` design system built for comfortable longer use.
+- Four primary destinations on both the desktop sidebar and mobile bottom bar.
+- Warm ivory surfaces, espresso text, and terracotta actions with visible
+  keyboard focus.
 - PWA install support from supported desktop and mobile browsers.
 - Opt-in notification preferences with web-push background reminders and a
   generic test notification.
@@ -126,7 +86,7 @@ Recommended capture flow:
 
 ## Architecture Overview
 
-LogFit uses the Next.js App Router for public auth routes (`/login`,
+My Fitness App uses the Next.js App Router for public auth routes (`/login`,
 `/register`) and protected app routes. Shared UI lives in `components/`, while
 feature-specific query helpers, types, static data, and browser-storage
 utilities live under `src/lib/`.
@@ -144,8 +104,8 @@ fetching is client-side via the browser Supabase client in
 user's rows and rely on Row Level Security as the final protection layer.
 
 The design system uses `lf-*` utility classes in `app/globals.css`
-(`lf-panel`, `lf-inset`, `lf-eyebrow`, `lf-press`, `lf-rise`, `lf-num`) with an
-ember accent (`--accent`) and semantic readiness state tokens (`--ready`,
+(`lf-panel`, `lf-inset`, `lf-eyebrow`, `lf-press`, `lf-rise`, `lf-num`) with a
+terracotta accent (`--accent`) and semantic readiness state tokens (`--ready`,
 `--caution`, `--strain`).
 
 Recipes and training-plan templates are static local TypeScript data. Meal
@@ -200,7 +160,7 @@ source of truth going forward.
 
 ## Flexible Daily Habits
 
-The Habits page supports user-created habits in addition to the default LogFit
+The Habits page supports user-created habits in addition to the default My Fitness App
 routine. Each user gets default habit definitions on first visit, can add custom
 habits, edit custom habit names/descriptions, hide habits they do not want, and
 track completions per habit per day.
@@ -256,7 +216,7 @@ alter table public.habit_completions enable row level security;
 
 ## User Preferences Sync
 
-LogFit stores long-term preferences in the `user_preferences` table so key
+My Fitness App stores long-term preferences in the `user_preferences` table so key
 settings can follow the user across devices.
 
 Synced preferences include:
@@ -340,7 +300,7 @@ accounts and performs an idempotent 14-day sync keyed on
   without Connected Health.
 - Readiness prefers synced sleep and resting heart rate when available and falls
   back to manual habit data otherwise.
-- The Command Centre strip swaps in Steps/Sleep cells when data exists, and
+- The recovery and consistency summary in Progress swaps in Steps/Sleep cells when data exists, and
   Settings includes a Connected Health card (`/settings#connected-health`).
 
 The Connected Health schema is isolated in `supabase/health-schema.sql`
@@ -490,7 +450,7 @@ device for real health-platform data.
 
 ## Deployment
 
-LogFit is designed for Vercel Hobby hosting and Supabase Free.
+My Fitness App is designed for Vercel Hobby hosting and Supabase Free.
 
 Vercel steps:
 
@@ -515,15 +475,15 @@ Production URLs:
 - `https://fitness.weblytics.co.za/auth/callback`
 - `https://fitness.weblytics.co.za/dashboard`
 
-Payment note: the Settings support card uses external links only. LogFit does
+Payment note: the Settings support card uses external links only. My Fitness App does
 not load PayPal or Yoco SDKs, process payments internally, collect card details,
 store payment information, or run payment webhooks.
 
 ## PWA Install Support
 
-LogFit includes a web app manifest and install metadata so supported browsers
+My Fitness App includes a web app manifest and install metadata so supported browsers
 can install it without an app store. The Settings page includes an Install
-LogFit card with an `Install app` button where the browser exposes the install
+My Fitness App card with an `Install app` button where the browser exposes the install
 prompt, plus manual instructions for browsers that do not.
 
 - Android: Chrome menu > Install app or Add to Home Screen.
@@ -537,13 +497,13 @@ prompt, plus manual instructions for browsers that do not.
 
 ## Notifications
 
-LogFit includes opt-in notification preferences in Settings. Users can request
+My Fitness App includes opt-in notification preferences in Settings. Users can request
 browser notification permission, choose reminder categories, set a preferred
 time, configure a two-to-fourteen-day training inactivity threshold, disable
 reminders, and send a test notification.
 
 - Preferences are stored on the device and synced to the signed-in account.
-- While LogFit is open, a private coordinator checks for inactivity at the
+- While My Fitness App is open, a private coordinator checks for inactivity at the
   preferred reminder time and sends at most one comeback message per day.
 - Background delivery uses `public/notification-sw.js`, VAPID web-push keys,
   the `push_subscriptions` table in `supabase/schema.sql`, and the protected
@@ -567,7 +527,7 @@ characters, and redeploy.
 
 ## Sharing
 
-Settings includes a Share LogFit card. It uses the device-native share sheet
+Settings includes a Share My Fitness App card. It uses the device-native share sheet
 when available and provides direct WhatsApp, Telegram, SMS, email, and copy-link
 fallbacks.
 
