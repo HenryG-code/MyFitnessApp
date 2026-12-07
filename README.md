@@ -19,7 +19,18 @@ The screenshots show the redesigned web app with synthetic workout history.
 [Today on desktop](public/screenshots/today-desktop.png) ·
 [Workout Mode on desktop](public/screenshots/workout-desktop.png) ·
 [Progress on desktop](public/screenshots/progress-desktop.png) ·
-[More on desktop](public/screenshots/more-desktop.png)
+[More on desktop](public/screenshots/more-desktop.png) ·
+[Sign-in on desktop](public/screenshots/login-desktop.png)
+
+## Photo credits
+
+The web app uses photography under the [Pexels license](https://www.pexels.com/license/).
+
+- [Anete Lusina · Strength equipment in sunlight](https://www.pexels.com/photo/16513602/)
+- [Andrea Piacquadio · Dumbbell training](https://www.pexels.com/photo/3931370/)
+- [Bohdan Hyrovych · Runner on a red track](https://www.pexels.com/photo/37718409/)
+- [Pavel Danilyuk · Group stretching](https://www.pexels.com/photo/6339336/)
+- [Prabal Pratap Singh · Meal in a ceramic bowl](https://www.pexels.com/photo/9609868/)
 
 ## Find your way around
 
@@ -61,7 +72,7 @@ stays open. Save the workout before reloading or closing the tab.
 - Settings with real profile data, avatar uploads, privacy notes, logout, and
   quick links.
 - Four primary destinations on both the desktop sidebar and mobile bottom bar.
-- Warm ivory surfaces, espresso text, and terracotta actions with visible
+- Pearl and ivory surfaces, espresso text, and warm coral actions with visible
   keyboard focus.
 - PWA install support from supported desktop and mobile browsers.
 - Opt-in notification preferences with web-push background reminders and a

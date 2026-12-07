@@ -25,7 +25,7 @@ function Navigation({ pathname, mobile = false }: { pathname: string; mobile?: b
       {destinations.map(({ label, href, icon: Icon, routes }) => (
         <Link key={href} href={href}
           aria-current={routes.some(route => pathname === route || pathname.startsWith(route + "/")) ? "page" : undefined}>
-          <Icon size={20} aria-hidden="true" />{label}
+          <span className="assistant-nav-icon"><Icon size={19} aria-hidden="true" /></span>{label}
         </Link>
       ))}
     </nav>

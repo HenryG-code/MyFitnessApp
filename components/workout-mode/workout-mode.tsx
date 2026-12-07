@@ -395,11 +395,11 @@ export function WorkoutMode() {
             </p>
           ) : null}
 
-          <div className="set-dial" style={{ backgroundImage: `conic-gradient(from -90deg, var(--accent) ${100 * setNumber / current.targetSets}%, var(--line) 0)` }}>
+          <div className="set-dial" style={{ backgroundImage: `conic-gradient(from -90deg, #e5917c, #b24434 ${100 * setNumber / current.targetSets}%, #e6d7d1 0)` }}>
             <div className="set-dial-face">
               <span className="sr-only">{current.timed ? "Timed block" : `Set ${setNumber} of ${current.targetSets}`}</span>
               <span aria-hidden="true" className="lf-eyebrow">{current.timed ? "Block" : "Current set"}</span>
-              <span aria-hidden="true" className="lf-num text-4xl font-medium">{current.timed ? current.durationMinutes ?? "–" : setNumber}</span>
+              <span aria-hidden="true" className="lf-num text-[2.65rem] font-medium leading-none">{current.timed ? current.durationMinutes ?? "–" : setNumber}</span>
               <span className="text-xs text-muted" aria-hidden="true">{current.timed ? (current.durationMinutes ? "minutes" : "block") : `of ${current.targetSets}`}</span>
             </div>
           </div>

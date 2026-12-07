@@ -306,7 +306,7 @@ export function WorkoutForm({
         </p>
       ) : null}
 
-      <div className="sticky bottom-[calc(3.85rem+env(safe-area-inset-bottom))] z-30 rounded-2xl border border-line bg-card p-2 sm:static sm:w-fit">
+      <div className="sticky bottom-[calc(4.65rem+env(safe-area-inset-bottom))] z-30 rounded-2xl border border-line bg-card p-2 sm:static sm:w-fit">
         <button type="submit" disabled={isSubmitting} className="assistant-action w-full disabled:opacity-70">
           <Save className="size-4" aria-hidden="true" />
           {isSubmitting ? "Saving…" : "Save workout"}

@@ -14,8 +14,8 @@ export default function MealPlannerPage() {
         eyebrow="Meal planner"
         title="Weekly meal planner"
         description="Plan balanced meals from your healthy recipe library."
-        imageSrc={fitnessImages.fitnessCommunity}
-        imageAlt="Fitness community planning a healthy week"
+        imageSrc={fitnessImages.mealPrep}
+        imageAlt="A meal served in a ceramic bowl"
         variant="default"
       >
           <Link

@@ -3,6 +3,7 @@
 import { useActiveWorkout } from "@/components/workout-mode/active-workout-context";
 import { fetchTodaySession } from "@/src/lib/performance/today";
 import { resolveTodayPrimaryAction } from "@/src/lib/performance/today-action";
+import { fitnessImages } from "@/src/lib/visuals/fitness-images";
 import { ArrowRight, ChevronRight, History } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -28,6 +29,10 @@ export function Today() {
     ...data,
     activeSession: activeSummary,
   });
+  const type = data?.mission?.session.sessionType;
+  const sessionPhoto = type === "Cardio" ? fitnessImages.trackTraining
+    : type === "Yoga" || type === "Mobility" || type === "Recovery" ? fitnessImages.studioMobility
+    : fitnessImages.strengthStillLife;
   const date = new Date().toLocaleDateString("en", { weekday: "long", day: "numeric", month: "long" });
 
   return (
@@ -38,24 +43,21 @@ export function Today() {
       </header>
       {data || activeSummary ? (
         <>
-          <section className="grid overflow-hidden rounded-[1.75rem] border border-line bg-card sm:grid-cols-[1.15fr_1fr]">
-            <div className="relative aspect-[2.25] overflow-hidden bg-[#d9baab] sm:order-last sm:aspect-auto">
-              <Image fill priority src="/images/fitness/strength-training.jpg" alt="" sizes="(max-width: 639px) 100vw, 420px" className="object-cover object-[center_42%] sepia-[.23] saturate-[.78]" />
+          <section className="today-session grid overflow-hidden rounded-[2rem] bg-card sm:grid-cols-[1fr_1.02fr]">
+            <div className="today-photo relative aspect-[2.05] overflow-hidden sm:order-last sm:aspect-auto">
+              <Image fill priority src={sessionPhoto} alt="" sizes="(max-width: 639px) calc(100vw - 32px), 440px" className="object-cover object-[center_40%]" />
             </div>
-            <div className="flex flex-col items-start justify-center p-5 sm:min-h-[20rem] sm:p-9">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-[.14em] text-accent-strong">{action.eyebrow}</p>
-              <h2 className="max-w-sm font-display text-[1.85rem] font-semibold leading-none tracking-[-.045em] sm:text-[2.9rem]">{action.sessionTitle}</h2>
+            <div className="flex flex-col items-start justify-center px-5 py-5 sm:min-h-[23rem] sm:px-10 sm:py-9">
+              <p className="mb-2.5 text-xs font-semibold tracking-wide text-accent-strong">{action.eyebrow}</p>
+              <h2 className="max-w-sm font-display text-[2.05rem] font-semibold leading-[.98] tracking-[-.055em] sm:text-[3.15rem]">{action.sessionTitle}</h2>
               <Link className="assistant-action mt-5 sm:mt-7" href={action.href}>{action.buttonLabel}<ArrowRight size={18} aria-hidden="true" /></Link>
             </div>
           </section>
-          <section className="mt-4 rounded-[1.5rem] border border-line bg-[#efe5dc] p-4 sm:p-6">
-            <div className="flex items-start gap-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-card text-accent" aria-hidden="true"><History size={18} /></span>
-              <div className="min-w-0">
-                <h2 className="text-base font-semibold">{activeSummary ? "Workout in progress" : "Session details"}</h2>
-                <p className="mt-0.5 text-sm font-medium text-muted">{action.detail}</p>
-                {action.meta && <p className="mt-1 text-sm text-muted">{action.meta}</p>}
-              </div>
+          <section className="mt-3 flex items-center gap-3 rounded-[1.5rem] bg-card px-4 py-3.5 sm:mt-5 sm:px-6 sm:py-5">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f8e7e2] text-accent-strong" aria-hidden="true"><History size={18} /></span>
+            <div className="min-w-0">
+              <h2 className="text-sm font-semibold">{action.detail}</h2>
+              {action.meta && <p className="mt-0.5 text-xs text-muted sm:text-sm">{action.meta}</p>}
             </div>
           </section>
           <div className="mt-2 grid gap-x-6 sm:grid-cols-2">

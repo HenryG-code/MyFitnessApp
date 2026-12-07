@@ -12,9 +12,7 @@ export default function LoginPage() {
         title="Welcome back"
         subtitle="Log your training, habits, meals, and progress from one private dashboard."
         imageSrc={authImages.login}
-        imageAlt="Athlete strength training in a gym"
-        imageEyebrow="Training waits"
-        imageTitle="Pick up where your last session left off."
+        imageAlt="Athlete lifting a dumbbell in a sunlit gym"
       >
         <LoginForm />
       </AuthPageShell>
