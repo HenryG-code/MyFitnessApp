@@ -123,7 +123,7 @@ export function AppShell({
   return (
     <div className="min-h-screen text-foreground">
       <NotificationCoordinator />
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line bg-surface/80 px-4 py-5 backdrop-blur-xl lg:flex">
+      <aside hidden={pathname === "/workouts/live"} inert={pathname === "/workouts/live"} className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line bg-surface/80 px-4 py-5 backdrop-blur-xl lg:flex">
         <Link href="/dashboard" className="flex items-center gap-3 px-2">
           <span className="grid size-10 place-items-center rounded-xl bg-accent text-white shadow-[0_6px_20px_rgba(240,71,46,0.35)]">
             <Activity className="size-5" />
@@ -160,7 +160,7 @@ export function AppShell({
       </aside>
 
       <main className="mx-auto w-full max-w-7xl px-4 pb-24 pt-4 sm:px-6 lg:ml-64 lg:w-[calc(100%-16rem)] lg:px-8 lg:pb-10 lg:pt-6">
-        <header className="mb-4 flex items-center justify-between gap-3 lg:hidden">
+        <header inert={pathname === "/workouts/live"} className="mb-4 flex items-center justify-between gap-3 lg:hidden">
           <Link href="/dashboard" className="flex items-center gap-2.5">
             <span className="grid size-9 place-items-center rounded-xl bg-accent text-white shadow-[0_6px_20px_rgba(240,71,46,0.3)]">
               <Activity className="size-[1.05rem]" />
@@ -172,8 +172,8 @@ export function AppShell({
         </header>
         <ActiveWorkoutProvider key={user.id}>{children}</ActiveWorkoutProvider>
       </main>
-      <BackToTopButton />
-      <Navigation pathname={pathname} mobile />
+      {pathname !== "/workouts/live" && <BackToTopButton />}
+      {pathname !== "/workouts/live" && <Navigation pathname={pathname} mobile />}
     </div>
   );
 }

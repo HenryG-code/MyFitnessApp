@@ -25,8 +25,10 @@ import {
   Save,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
+
+import { fetchLastPerformanceMap, type ExercisePerformance } from "@/src/lib/performance/history";
 
 type WorkoutFormProps = {
   mode?: "create" | "edit";
@@ -40,6 +42,12 @@ export function WorkoutForm({
   initialExercise = "",
 }: WorkoutFormProps) {
   const router = useRouter();
+  const [history, setHistory] = useState<Map<string, ExercisePerformance>>();
+  useEffect(() => {
+    let mounted = true;
+    if (mode === "create") fetchLastPerformanceMap().then(map => { if (mounted) setHistory(map); }).catch(() => {});
+    return () => { mounted = false; };
+  }, [mode]);
   const [formError, setFormError] = useState("");
   const [success, setSuccess] = useState("");
   const {
@@ -128,24 +136,7 @@ export function WorkoutForm({
       className="space-y-3 pb-24 sm:space-y-4 sm:pb-0"
       onSubmit={handleSubmit(onSubmit)}
     >
-      <section className="rounded-[1.5rem] border border-white/[0.07] bg-gradient-to-br from-card via-card/95 to-surface/90 p-3 shadow-[0_22px_70px_rgba(0,0,0,0.3)] sm:rounded-[1.75rem] sm:p-5">
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="lf-num grid size-9 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-xs font-black text-accent-strong">
-              01
-            </span>
-            <div>
-              <p className="text-[0.62rem] font-black uppercase tracking-[0.2em] text-ink-dim">
-                Session
-              </p>
-              <h2 className="font-display text-lg font-black tracking-tight">
-                The essentials
-              </h2>
-            </div>
-          </div>
-          <NotebookPen className="size-5 text-ink-dim" />
-        </div>
-
+      <section className="border-y border-line py-4">
         <label className="sr-only" htmlFor="title">
           Workout name
         </label>
@@ -239,7 +230,7 @@ export function WorkoutForm({
           {showWorkoutNotes ? (
             <div className="lf-fade pt-2.5">
               <textarea
-                id="notes"
+                id="notes" aria-label="Workout notes"
                 rows={2}
                 className="w-full resize-none rounded-xl border border-line bg-surface/80 px-3 py-2.5 text-base outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/20 sm:text-sm"
                 placeholder="How did the session feel?"
@@ -255,16 +246,9 @@ export function WorkoutForm({
         </div>
       </section>
 
-      <section className="rounded-[1.5rem] border border-white/[0.07] bg-gradient-to-br from-card via-card/95 to-surface/90 p-3 shadow-[0_22px_70px_rgba(0,0,0,0.3)] sm:rounded-[1.75rem] sm:p-5">
+      <section className="py-2">
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="lf-num grid size-9 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-xs font-black text-accent-strong">
-              02
-            </span>
-            <div>
-              <p className="text-[0.62rem] font-black uppercase tracking-[0.2em] text-ink-dim">
-                Movements
-              </p>
+          <div><div>
               <h2 className="font-display text-lg font-black tracking-tight">
                 {fields.length} {fields.length === 1 ? "exercise" : "exercises"}
               </h2>
@@ -283,6 +267,7 @@ export function WorkoutForm({
         <div className="mt-3 space-y-2.5 sm:mt-4 sm:space-y-3">
           {fields.map((field, index) => (
             <ExerciseRow
+              history={history}
               key={field.id}
               index={index}
               control={control}

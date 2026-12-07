@@ -28,17 +28,17 @@ export function Today() {
         <h1 className="assistant-title">Today</h1>
       </header>
       {data || activeSummary ? <>
-        <section className="relative isolate flex min-h-72 flex-col justify-end overflow-hidden rounded-2xl bg-card p-5 sm:min-h-80 sm:p-9">
-          <Image fill priority src="/images/fitness/strength-training.jpg" alt="" sizes="(max-width: 680px) 100vw, 864px" className="-z-20 object-cover object-center grayscale" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/70 to-black/20" />
+        <section className="relative isolate flex min-h-72 flex-col justify-end overflow-hidden rounded-[2rem] bg-card p-5 sm:min-h-80 sm:p-9">
+          <Image fill priority src="/images/fitness/strength-training.jpg" alt="" sizes="(max-width: 680px) 100vw, 864px" className="-z-20 object-cover object-center sepia-[.48] saturate-[.65]" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#291a15] via-[#452d22]/65 to-transparent" />
           <p className="mb-2 text-xs font-bold uppercase tracking-[.15em] text-white/85">{action.eyebrow}</p>
-          <h2 className="max-w-lg font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">{action.sessionTitle}</h2>
+          <h2 className="max-w-lg font-display text-3xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">{action.sessionTitle}</h2>
           <Link className="assistant-action mt-6 self-start" href={action.href}><Play size={17} aria-hidden="true" />{action.buttonLabel}</Link>
         </section>
-        <section className="mt-7">
-          <h2 className="lf-eyebrow">{activeSummary ? "This session" : "Up next"}</h2>
+        <section className="assistant-directory mt-4">
+          <h2 className="text-sm">{activeSummary ? "This session" : "Up next"}</h2>
           <p className="mt-2 text-xl font-bold">{action.meta}</p>
-          <p className="mt-1 text-sm text-muted">{action.detail}</p>
+          <p className="mt-1 text-sm text-[#67534a]">{action.detail}</p>
           <Link className="assistant-row mt-3" href={action.secondaryAction.href}>{action.secondaryAction.label}<ArrowUpRight size={18} /></Link>
           {data?.latestWorkout && <Link className="assistant-row" href="/workouts">Workout history<ArrowUpRight size={18} /></Link>}
         </section>

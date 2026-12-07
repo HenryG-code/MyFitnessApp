@@ -3,6 +3,8 @@
 import { StepperField } from "@/components/forms/stepper-field";
 import type { WorkoutFormValues } from "@/src/lib/workouts/form";
 import { ChevronDown, Trash2 } from "lucide-react";
+import { normalizeExerciseName, type ExercisePerformance } from "@/src/lib/performance/history";
+import { useWatch } from "react-hook-form";
 import type {
   Control,
   FieldErrors,
@@ -11,6 +13,7 @@ import type {
 } from "react-hook-form";
 
 export function ExerciseRow({
+  history,
   index,
   control,
   register,
@@ -21,6 +24,7 @@ export function ExerciseRow({
   expanded,
   onToggleDetails,
 }: {
+  history?: Map<string, ExercisePerformance>;
   index: number;
   control: Control<WorkoutFormValues>;
   register: UseFormRegister<WorkoutFormValues>;
@@ -31,6 +35,8 @@ export function ExerciseRow({
   expanded: boolean;
   onToggleDetails: () => void;
 }) {
+  const name = useWatch({ control, name: `exercises.${index}.exercise_name` });
+  const previous = history?.get(normalizeExerciseName(name ?? ""));
   return (
     <div className="liftlog-slide-in rounded-2xl border border-white/[0.07] bg-black/15 p-2.5 transition hover:border-white/[0.12] sm:p-4">
       <div className="flex items-start gap-2">
@@ -44,6 +50,7 @@ export function ExerciseRow({
             placeholder="Exercise or movement"
             {...register(`exercises.${index}.exercise_name`)}
           />
+          {previous && <p className="mt-1 text-sm text-muted">Last session · {[previous.weight != null && `${previous.weight} kg`, previous.reps != null && `${previous.reps} reps`, previous.workoutDate].filter(Boolean).join(" · ")}</p>}
           {errors.exercises?.[index]?.exercise_name ? (
             <p className="mt-1 text-xs font-medium text-strain">
               {errors.exercises[index]?.exercise_name?.message}
@@ -64,7 +71,7 @@ export function ExerciseRow({
       </div>
 
       <div className="mt-3 space-y-2.5 sm:mt-4 sm:space-y-3">
-        <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+        <div className="grid gap-1.5 sm:grid-cols-3 sm:gap-2">
           <StepperField
             label="Sets"
             name={`exercises.${index}.sets`}

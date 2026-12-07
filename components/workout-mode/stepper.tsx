@@ -65,7 +65,7 @@ export function Stepper({
               setEditing(true);
             }}
             aria-label={`Edit ${label}`}
-            className="lf-num min-w-0 truncate px-1 font-display text-[1.7rem] font-black leading-none"
+            className="lf-num min-h-11 min-w-0 truncate px-1 font-display text-[1.7rem] font-black leading-none"
           >
             {display}
           </button>

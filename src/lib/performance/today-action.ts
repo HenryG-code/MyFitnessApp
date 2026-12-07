@@ -119,7 +119,7 @@ export function resolveTodayPrimaryAction(input: {
       ),
       sessionTitle: input.activeSession.sessionTitle,
       detail: `${input.activeSession.loggedSets} ${setsLabel} logged · ${input.activeSession.completedExercises} of ${input.activeSession.totalExercises} exercises`,
-      meta: "In progress in this session",
+      meta: "Available while this tab stays open",
       secondaryAction: {
         label: "Open Train",
         href: "/workouts",

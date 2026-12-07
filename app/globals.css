@@ -3,17 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --background: #0a0a0b;
+  --background: #241a17;
   --foreground: #f4f2ee;
   --ink: #f4f2ee;
-  --ink-dim: #8f8d88;
-  --card: #141417;
-  --muted: #9b9994;
-  --line: #26262b;
-  --accent: #f0472e;
-  --accent-strong: #ff6a3c;
+  --ink-dim: #c3afa5;
+  --card: #392a24;
+  --muted: #d1bfb5;
+  --line: #574239;
+  --accent: #a95845;
+  --accent-strong: #f0b69f;
   --sun: #ff8a3c;
-  --surface: #101012;
+  --surface: #2b1f1b;
   --energy: #ff4d1f;
   --success: #34d399;
   --danger: #f87171;
@@ -29,10 +29,7 @@
 
 body {
   color: var(--foreground);
-  background:
-    radial-gradient(ellipse 60rem 30rem at 78% -8%, rgba(240, 71, 46, 0.09), transparent),
-    radial-gradient(ellipse 44rem 26rem at 8% 108%, rgba(255, 138, 60, 0.05), transparent),
-    linear-gradient(170deg, #0b0b0c 0%, #0a0a0b 55%, #0d0d0f 100%);
+  background: radial-gradient(ellipse at top right, #503227 0%, transparent 54rem), #241a17;
   font-family: var(--font-inter), "Segoe UI", sans-serif;
   font-feature-settings: "cv11", "ss01";
 }
@@ -477,7 +474,7 @@ a[href]:active {
 
 /* Shared workout assistant surfaces */
 .assistant-tabs, .assistant-rail { display: flex; }
-.assistant-tabs { position: fixed; inset: auto 0 0; z-index: 40; padding-bottom: env(safe-area-inset-bottom); background: #101012; border-top: 1px solid var(--line); }
+.assistant-tabs { position: fixed; inset: auto 0 0; z-index: 40; padding-bottom: env(safe-area-inset-bottom); background: #2b1f1b; border-top: 1px solid var(--line); }
 .assistant-tabs a, .assistant-rail a { display: flex; align-items: center; gap: .65rem; min-height: 48px; color: #b8b5af; font-weight: 700; }
 .assistant-tabs a { flex: 1; flex-direction: column; justify-content: center; gap: .2rem; padding: .55rem 0; font-size: .75rem; }
 .assistant-rail { flex-direction: column; margin-top: 2.5rem; gap: .35rem; }
@@ -485,10 +482,21 @@ a[href]:active {
 .assistant-rail a[aria-current] { background: #29201d; }
 .assistant-tabs a[aria-current], .assistant-rail a[aria-current] { color: var(--accent-strong); }
 .assistant-page { max-width: 54rem; margin-inline: auto; padding-top: clamp(.75rem, 3vw, 2.5rem); }
-.assistant-title { font-family: var(--font-archivo), sans-serif; font-size: clamp(2.3rem, 5vw, 4.25rem); line-height: 1.02; letter-spacing: -.055em; font-weight: 800; }
-.assistant-action { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: .8rem; padding: .75rem 1.4rem; border-radius: .75rem; background: var(--accent-strong); color: #1c100d; font-weight: 800; }
+.assistant-title { font-family: var(--font-archivo), sans-serif; font-size: clamp(2.3rem, 5vw, 4.25rem); line-height: 1.02; letter-spacing: -.055em; font-weight: 650; }
+.assistant-action { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: .8rem; padding: .75rem 1.4rem; border-radius: 999px; background: var(--accent-strong); color: #1c100d; font-weight: 650; }
 .assistant-row { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); font-weight: 650; }
 .assistant-row:hover { color: var(--accent-strong); }
 :where(a,button,input,select,textarea,summary):focus-visible { outline: 3px solid #ffd1be !important; outline-offset: 3px; }
 @media (min-width: 1024px) { .assistant-tabs { display: none; } }
 @media (max-width: 639px) { .assistant-action { width: 100%; } }
+
+.workout-screen { background: radial-gradient(ellipse at top, #543a30, #291d18 65%); padding: env(safe-area-inset-top) 0 max(.5rem, env(safe-area-inset-bottom)); }
+.workout-screen .lf-inset { background: #e6dfd9; color: #2b1b16; border: 0; border-radius: 1.25rem; }
+.workout-screen .lf-inset .lf-eyebrow, .workout-screen .lf-inset button { color: #503227; }
+.workout-screen .assistant-action { border-radius: 999px; }
+.assistant-directory { background: #e6e2dd; color: #2b1b16; border-radius: 1.65rem; padding: 1.25rem 1.5rem .65rem; }
+.assistant-directory h2 { font-size: 1.15rem; letter-spacing: -.03em; font-weight: 700; }
+.assistant-directory .assistant-row { border-color: #c7bbb3; }
+.assistant-directory .assistant-row:last-child { border: 0; }
+.assistant-directory .assistant-row:hover { color: #893e30; }
+.assistant-directory :focus-visible, .workout-screen .lf-inset :focus-visible { outline-color: #854330 !important; }

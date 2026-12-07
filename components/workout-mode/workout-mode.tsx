@@ -8,7 +8,8 @@ import {
 } from "@/src/lib/performance/history";
 import { createWorkout } from "@/src/lib/workouts/queries";
 import { getTrainingPlanByGoal } from "@/src/lib/training-plans/data";
-import { isTrainingGoal } from "@/src/lib/training-plans/storage";
+import { useActiveWorkout } from "./active-workout-context";
+import { isTrainingLevel, loadTrainingLevelFromStorage, isTrainingGoal } from "@/src/lib/training-plans/storage";
 import { defaultTrainingGoal } from "@/src/lib/training-plans/types";
 import {
   buildQueue,
@@ -18,7 +19,7 @@ import {
   type QueueExercise,
 } from "@/src/lib/workouts/session-queue";
 import { Stepper } from "@/components/workout-mode/stepper";
-import { Check, ChevronRight, X } from "lucide-react";
+import { Check, ChevronRight, Pause } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -26,40 +27,46 @@ export function WorkoutMode() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const { session, goal } = useMemo(() => {
+  const { activeSession, setActiveSession, clearActiveSession } = useActiveWorkout();
+  // Capture the draft once so edits to it do not reinitialize the mounted logger.
+  const [draft] = useState(activeSession);
+  const { session, goal, sessionIndex, level } = useMemo(() => {
     const goalParam = searchParams.get("goal");
     const resolvedGoal = isTrainingGoal(goalParam)
       ? goalParam
       : defaultTrainingGoal;
-    const plan = getTrainingPlanByGoal(resolvedGoal);
+    const requestedLevel = searchParams.get("level");
+    const level = draft?.level ?? (isTrainingLevel(requestedLevel) ? requestedLevel : loadTrainingLevelFromStorage());
+    const goal = draft?.goal ?? resolvedGoal;
+    const plan = getTrainingPlanByGoal(goal, level);
     const index = Math.min(
-      Math.max(Number(searchParams.get("session")) || 0, 0),
+      Math.max(draft?.sessionIndex ?? (Math.trunc(Number(searchParams.get("session"))) || 0), 0),
       plan.days.length - 1
     );
 
-    return { session: plan.days[index], goal: resolvedGoal };
-  }, [searchParams]);
+    return { session: plan.days[index], goal, level, sessionIndex: index };
+  }, [searchParams, draft]);
 
   const [queue, setQueue] = useState<QueueExercise[]>(() =>
-    buildQueue(session)
+    draft?.queue ?? buildQueue(session)
   );
-  const [exerciseIndex, setExerciseIndex] = useState(0);
-  const [weight, setWeight] = useState(20);
-  const [reps, setReps] = useState(8);
-  const [resting, setResting] = useState(false);
+  const [exerciseIndex, setExerciseIndex] = useState(draft?.exerciseIndex ?? 0);
+  const [weight, setWeight] = useState(draft?.weight ?? 20);
+  const [reps, setReps] = useState(draft?.reps ?? 8);
+  const [restUntil, setRestUntil] = useState<number | null>(draft?.restUntil ?? null);
+  const resting = restUntil !== null;
   const [restRemaining, setRestRemaining] = useState(0);
   const [elapsed, setElapsed] = useState(0);
-  const [finished, setFinished] = useState(false);
+  const [finished, setFinished] = useState(draft?.finished ?? false);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
   const [flash, setFlash] = useState<string | null>(null);
-  const [confirmExit, setConfirmExit] = useState(false);
   const [previousMap, setPreviousMap] = useState<Map<
     string,
     ExercisePerformance
   > | null>(null);
-  const startRef = useRef<number | null>(null);
-  const initializedRef = useRef<number | null>(null);
+  const [startedAt] = useState(() => draft?.startedAt ?? Date.now());
+  const initializedRef = useRef<number | null>(draft?.exerciseIndex ?? null);
 
   const current = queue[exerciseIndex] as QueueExercise | undefined;
   const previous = current
@@ -68,34 +75,31 @@ export function WorkoutMode() {
 
   // Elapsed session clock.
   useEffect(() => {
-    startRef.current ??= Date.now();
+
     const id = window.setInterval(() => {
       setElapsed(
-        Math.floor((Date.now() - (startRef.current ?? Date.now())) / 1000)
+        Math.floor((Date.now() - startedAt) / 1000)
       );
     }, 1000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [startedAt]);
+
+  useEffect(() => {
+    setActiveSession({ goal, level, sessionIndex, sessionTitle: session.title, queue, exerciseIndex, startedAt, weight, reps, restUntil, finished });
+  }, [goal, level, sessionIndex, session.title, queue, exerciseIndex, startedAt, weight, reps, restUntil, finished, setActiveSession]);
 
   // Rest countdown.
   useEffect(() => {
-    if (!resting) {
-      return;
-    }
-
-    const id = window.setInterval(() => {
-      setRestRemaining((remaining) => {
-        if (remaining <= 1) {
-          window.clearInterval(id);
-          setResting(false);
-          return 0;
-        }
-        return remaining - 1;
-      });
-    }, 1000);
-
+    if (restUntil === null) return;
+    const tick = () => {
+      const remaining = Math.max(0, Math.ceil((restUntil - Date.now()) / 1000));
+      setRestRemaining(remaining);
+      if (!remaining) setRestUntil(null);
+    };
+    tick();
+    const id = window.setInterval(tick, 500);
     return () => window.clearInterval(id);
-  }, [resting]);
+  }, [restUntil]);
 
   // Previous performance.
   useEffect(() => {
@@ -168,7 +172,7 @@ export function WorkoutMode() {
       advance(nextQueue);
     } else if (!current.timed) {
       setRestRemaining(current.restSeconds);
-      setResting(true);
+      setRestUntil(Date.now() + current.restSeconds * 1000);
     }
   }
 
@@ -177,7 +181,7 @@ export function WorkoutMode() {
       index === exerciseIndex ? { ...exercise, skipped: true } : exercise
     );
     setQueue(nextQueue);
-    setResting(false);
+    setRestUntil(null);
     advance(nextQueue);
   }
 
@@ -188,7 +192,7 @@ export function WorkoutMode() {
     const performed = queue.filter((exercise) => exercise.logged.length > 0);
 
     try {
-      await createWorkout({
+      const saved = await createWorkout({
         title: session.title,
         workout_date: getDateInputValue(),
         duration_minutes: Math.max(1, Math.round(elapsed / 60)),
@@ -223,7 +227,8 @@ export function WorkoutMode() {
         }),
       });
 
-      router.push("/dashboard");
+      clearActiveSession();
+      router.replace(`/workouts/${saved.id}`);
     } catch (error) {
       setSaveError(
         error instanceof Error ? error.message : "Could not save the workout."
@@ -248,11 +253,40 @@ export function WorkoutMode() {
     )
   );
 
+  function updateLoggedSet(exerciseIdx: number, setIdx: number, field: "weight" | "reps", value: number) {
+    setQueue(rows => rows.map((row, i) => i !== exerciseIdx ? row : { ...row,
+      logged: row.logged.map((set, j) => j !== setIdx ? set : { ...set, [field]: value }),
+    }));
+  }
+
+  const loggedSets = totalSetsLogged > 0 && (
+    <details className="my-3 border-y border-line">
+      <summary className="cursor-pointer py-3 text-sm font-bold">Review and edit sets ({totalSetsLogged})</summary>
+      {queue.map((row, i) => row.logged.length > 0 && <fieldset key={i} className="mb-4">
+        <legend className="mb-2 font-bold">{row.name}</legend>
+        {row.logged.map((set, j) => <div key={j} className="mb-2 flex items-center gap-3 text-sm">
+          <span>Set {j + 1}</span>
+          {row.timed ? "Complete" : (["weight", "reps"] as const).map(field =>
+            <label key={field} className="flex items-center gap-1">
+              <input type="number" min="0" step={field === "weight" ? "any" : 1}
+                aria-label={`${row.name} set ${j + 1} ${field}`} defaultValue={set[field] ?? 0}
+                onBlur={event => {
+                  const input = event.currentTarget;
+                  if (input.validity.valid && Number.isFinite(input.valueAsNumber)) updateLoggedSet(i, j, field, input.valueAsNumber);
+                  else input.value = String(set[field] ?? 0);
+                }} className="lf-num h-11 w-16 rounded-xl border border-line bg-card px-2" />
+              {field === "weight" ? "kg" : "reps"}
+            </label>)}
+        </div>)}
+      </fieldset>)}
+    </details>
+  );
+
   // ——— Finish screen ———
   if (finished) {
     return (
-      <div className="fixed inset-0 z-50 flex flex-col bg-background">
-        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-5 py-8">
+      <div className="workout-screen fixed inset-0 z-50 flex flex-col overflow-y-auto bg-background">
+        <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-5 py-8">
           <div className="lf-rise text-center">
             <span className="mx-auto grid size-16 place-items-center rounded-full border border-ready/30 bg-ready/10 text-ready">
               <Check className="size-8" />
@@ -279,6 +313,7 @@ export function WorkoutMode() {
               </div>
             ))}
           </div>
+          {loggedSets}
           {saveError ? (
             <p className="mt-4 rounded-xl border border-strain/30 bg-strain/10 p-3 text-sm font-bold text-strain">
               {saveError}
@@ -289,13 +324,14 @@ export function WorkoutMode() {
               type="button"
               disabled={saving || totalSetsLogged === 0}
               onClick={saveWorkout}
-              className="lf-press flex h-[3.25rem] w-full items-center justify-center rounded-xl bg-accent text-[0.95rem] font-black tracking-wide text-white shadow-[0_10px_30px_rgba(240,71,46,0.35)] transition hover:bg-accent-strong disabled:opacity-50"
+              className="assistant-action w-full disabled:opacity-50"
             >
-              {saving ? "Saving…" : "SAVE WORKOUT"}
+              {saving ? "Saving…" : "Save workout"}
             </button>
             <button
               type="button"
-              onClick={() => router.push("/dashboard")}
+              disabled={saving}
+              onClick={() => { clearActiveSession(); router.replace("/dashboard"); }}
               className="lf-press w-full rounded-xl py-3 text-sm font-bold text-muted transition hover:text-foreground"
             >
               Discard
@@ -313,16 +349,16 @@ export function WorkoutMode() {
   const setNumber = current.logged.length + 1;
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-background">
+    <div className="workout-screen fixed inset-0 z-50 flex flex-col overflow-y-auto bg-background">
       {/* Top bar */}
-      <div className="mx-auto flex w-full max-w-md items-center justify-between px-4 pb-1 pt-4">
+      <div className="mx-auto flex w-full max-w-xl items-center justify-between px-4 pb-1 pt-4">
         <button
           type="button"
-          onClick={() => setConfirmExit(true)}
-          aria-label="Exit workout"
-          className="lf-press grid size-10 place-items-center rounded-xl border border-line text-muted transition hover:text-foreground"
+          onClick={() => router.push("/dashboard")}
+          aria-label="Pause workout"
+          className="lf-press flex min-h-11 items-center gap-2 px-3 text-sm font-bold rounded-xl border border-line text-muted transition hover:text-foreground"
         >
-          <X className="size-4" />
+          <Pause className="size-4" /> Pause
         </button>
         <div className="flex items-center gap-1.5" aria-label="Exercise progress">
           {queue.map((exercise, index) => (
@@ -345,7 +381,7 @@ export function WorkoutMode() {
       </div>
 
       {/* Core */}
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-between px-4 pb-4">
+      <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-between px-4 pb-4">
         <div className="pt-3">
           <p className="lf-eyebrow text-accent-strong">
             {current.timed
@@ -361,6 +397,7 @@ export function WorkoutMode() {
             </p>
           ) : null}
 
+          {loggedSets}
           {/* Set dots */}
           {!current.timed ? (
             <div className="mt-3 flex items-center gap-1.5">
@@ -388,12 +425,12 @@ export function WorkoutMode() {
           {/* Previous / Target */}
           <div className="mt-4 grid grid-cols-2 gap-2">
             <div className="lf-inset p-3">
-              <p className="lf-eyebrow !text-[0.6rem]">Previous</p>
+              <p className="lf-eyebrow !text-[0.6rem]">Last session</p>
               <p className="lf-num mt-1 text-sm font-black">
-                {previous?.weight
-                  ? `${previous.weight} kg × ${previous.reps ?? "—"}`
+                {previous
+                  ? [previous.weight != null && `${previous.weight} kg`, previous.reps != null && `${previous.reps} reps`].filter(Boolean).join(" × ") || previous.workoutDate
                   : previousMap
-                    ? "First time"
+                    ? "No recent log"
                     : "…"}
               </p>
             </div>
@@ -440,14 +477,14 @@ export function WorkoutMode() {
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <button
                   type="button"
-                  onClick={() => setRestRemaining((value) => value + 15)}
+                  onClick={() => setRestUntil((value) => (value ?? Date.now()) + 15_000)}
                   className="lf-press rounded-xl border border-line py-3 text-sm font-bold text-muted transition hover:text-foreground"
                 >
                   +15s
                 </button>
                 <button
                   type="button"
-                  onClick={() => setResting(false)}
+                  onClick={() => setRestUntil(null)}
                   className="lf-press rounded-xl bg-white/[0.08] py-3 text-sm font-black transition hover:bg-white/[0.14]"
                 >
                   Skip rest
@@ -457,7 +494,7 @@ export function WorkoutMode() {
           ) : (
             <>
               {!current.timed ? (
-                <div className="flex gap-2">
+                <div className="grid gap-2 min-[400px]:grid-cols-2">
                   <Stepper
                     label="Weight · kg"
                     value={weight}
@@ -482,9 +519,9 @@ export function WorkoutMode() {
               <button
                 type="button"
                 onClick={logSet}
-                className="lf-press mt-2 flex h-[3.5rem] w-full items-center justify-center gap-2 rounded-xl bg-accent text-base font-black tracking-wide text-white shadow-[0_10px_30px_rgba(240,71,46,0.35)] transition hover:bg-accent-strong"
+                className="assistant-action lf-press mt-2 flex h-[3.5rem] w-full items-center justify-center gap-2 rounded-xl text-base font-bold transition hover:bg-accent-strong"
               >
-                {current.timed ? "MARK DONE" : "LOG SET"}
+                {current.timed ? "Mark done" : "Log set"}
               </button>
             </>
           )}
@@ -493,14 +530,14 @@ export function WorkoutMode() {
             <button
               type="button"
               onClick={skipExercise}
-              className="lf-press py-2 text-xs font-bold text-muted transition hover:text-foreground"
+              className="lf-press min-h-11 py-2 text-xs font-bold text-muted transition hover:text-foreground"
             >
               Skip exercise
             </button>
             <button
               type="button"
               onClick={() => setFinished(true)}
-              className="lf-press flex items-center gap-1 py-2 text-xs font-bold text-muted transition hover:text-foreground"
+              className="lf-press flex min-h-11 items-center gap-1 py-2 text-xs font-bold text-muted transition hover:text-foreground"
             >
               Finish workout
               <ChevronRight className="size-3.5" />
@@ -509,35 +546,6 @@ export function WorkoutMode() {
         </div>
       </div>
 
-      {/* Exit confirm */}
-      {confirmExit ? (
-        <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 sm:items-center">
-          <div className="lf-sheet lf-panel m-3 w-full max-w-sm p-5">
-            <h2 className="font-display text-xl font-black">Leave workout?</h2>
-            <p className="mt-1 text-sm text-muted">
-              {totalSetsLogged > 0
-                ? `${totalSetsLogged} logged set${totalSetsLogged === 1 ? "" : "s"} will be discarded.`
-                : "Nothing has been logged yet."}
-            </p>
-            <div className="mt-4 grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => setConfirmExit(false)}
-                className="lf-press rounded-xl bg-white/[0.08] py-3 text-sm font-black transition hover:bg-white/[0.14]"
-              >
-                Keep training
-              </button>
-              <button
-                type="button"
-                onClick={() => router.push("/dashboard")}
-                className="lf-press rounded-xl border border-strain/40 py-3 text-sm font-bold text-strain"
-              >
-                Leave
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }
