@@ -6,7 +6,7 @@ import { fetchTodaySession } from "@/src/lib/performance/today";
 import { resolveTodayPrimaryAction } from "@/src/lib/performance/today-action";
 import { fitnessImages } from "@/src/lib/visuals/fitness-images";
 import { ArrowRight, ChevronRight, History } from "lucide-react";
-import Image from "next/image";
+import { PhotoHero } from "@/components/ui/photo-hero";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -45,16 +45,13 @@ export function Today() {
       <WeekStrip workouts={data?.weekWorkouts} />
       {data || activeSummary ? (
         <>
-          <section className="today-session grid overflow-hidden rounded-[2rem] bg-card sm:grid-cols-[1fr_1.02fr]">
-            <div className="today-photo relative aspect-[2.7] overflow-hidden sm:order-last sm:aspect-auto">
-              <Image fill priority src={sessionPhoto} alt="" sizes="(max-width: 639px) calc(100vw - 32px), 440px" className="object-cover object-[center_40%]" />
-            </div>
-            <div className="flex flex-col items-start justify-center px-5 py-5 sm:min-h-[23rem] sm:px-10 sm:py-9">
-              <p className="mb-2.5 text-xs font-semibold tracking-wide text-accent-strong">{action.eyebrow}</p>
-              <h2 className="max-w-sm font-display text-[2.05rem] font-semibold leading-[.98] tracking-[-.055em] sm:text-[3.15rem]">{action.sessionTitle}</h2>
-              <Link className="assistant-action mt-5 sm:mt-7" href={action.href}>{action.buttonLabel}<ArrowRight size={18} aria-hidden="true" /></Link>
-            </div>
-          </section>
+          <PhotoHero src={sessionPhoto} className="today-photo">
+            <p className="mb-2.5 text-xs font-semibold tracking-wide text-[#ffd7c9]">{action.eyebrow}</p>
+            <h2 className="max-w-md font-display text-[2.05rem] font-semibold leading-[.98] tracking-[-.055em] sm:text-[3.55rem]">{action.sessionTitle}</h2>
+            <Link className="assistant-action mt-5 sm:mt-6" href={action.href}>
+              {action.buttonLabel}<ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </PhotoHero>
           <section className="mt-3 flex items-center gap-3 rounded-[1.5rem] bg-card px-4 py-3.5 sm:mt-5 sm:px-6 sm:py-5">
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f8e7e2] text-accent-strong" aria-hidden="true"><History size={18} /></span>
             <div className="min-w-0">

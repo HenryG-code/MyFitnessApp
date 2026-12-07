@@ -20,7 +20,7 @@ The screenshots show the redesigned web app with synthetic workout history.
 [Workout Mode on desktop](public/screenshots/workout-desktop.png) ·
 [Progress on a phone](public/screenshots/progress-phone.png) · [Progress on desktop](public/screenshots/progress-desktop.png) ·
 [Eight-week workout calendar](public/screenshots/training-calendar.png) · [More on desktop](public/screenshots/more-desktop.png) ·
-[Sign-in on desktop](public/screenshots/login-desktop.png)
+[Warm-up on a phone](public/screenshots/warm-up-phone.png) · [Warm-up on desktop](public/screenshots/warm-up-desktop.png) · [Sign-in on desktop](public/screenshots/login-desktop.png)
 
 ## Photo credits
 

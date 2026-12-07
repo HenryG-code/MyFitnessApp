@@ -489,9 +489,49 @@ a[href]:active {
 .assistant-directory .assistant-row { min-height: 48px; }
 .assistant-directory .assistant-row:last-child { border: 0; }
 
-.today-session { box-shadow: 0 1px 0 #fff inset, 0 12px 32px #55423b0d; }
-.today-photo { background: #a49691; }
-.today-photo img { filter: sepia(.18) saturate(.85); }
+.photo-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 17rem;
+  align-items: end;
+  overflow: hidden;
+  border-radius: 2rem;
+  background: #30241f;
+  color: #fff;
+  box-shadow: 0 12px 30px #55423b1a;
+}
+.photo-hero img {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center var(--photo-position, 42%);
+}
+.photo-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, #201612 0%, #201612d9 38%, #20161240 80%, #20161212);
+}
+.photo-hero-content { width: 100%; padding: 1.3rem; }
+.photo-hero .assistant-action { background: #a74434; }
+.photo-hero .assistant-action:hover { background: #84362a; }
+.photo-hero :focus-visible { outline-color: #fff !important; }
+.today-photo img { filter: sepia(.19) saturate(.85); }
+.warm-up-photo { --photo-position: 48%; min-height: 16rem; }
+.photo-hero-back { position: absolute; top: 1rem; left: 1rem; background: #201612b8; }
+.photo-hero-back:hover { background: #201612; }
+@media (min-width: 640px) {
+  .photo-hero { min-height: 22rem; align-items: center; }
+  .photo-hero::before {
+    background: linear-gradient(90deg, #201612 0%, #201612dc 38%, #20161233 76%, #2016120a);
+  }
+  .photo-hero-content { padding: 2.5rem; }
+  .warm-up-photo { min-height: 19rem; }
+}
+@media (max-width: 639px) {
+  .warm-up-photo .photo-hero-content { padding-top: 5.5rem; }
+}
 
 .workout-screen {
   background: radial-gradient(ellipse at 50% -10%, #edd7ce, transparent 62%), var(--background);
