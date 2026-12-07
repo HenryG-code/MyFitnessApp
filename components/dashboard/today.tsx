@@ -3,7 +3,7 @@
 import { useActiveWorkout } from "@/components/workout-mode/active-workout-context";
 import { fetchTodaySession } from "@/src/lib/performance/today";
 import { resolveTodayPrimaryAction } from "@/src/lib/performance/today-action";
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowRight, ChevronRight, History } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -14,35 +14,60 @@ export function Today() {
   const [error, setError] = useState(false);
   useEffect(() => {
     let mounted = true;
-    fetchTodaySession().then(value => { if (mounted) setData(value); })
+    fetchTodaySession()
+      .then(value => { if (mounted) setData(value); })
       .catch(() => { if (mounted) setError(true); });
     return () => { mounted = false; };
   }, []);
+
   const action = resolveTodayPrimaryAction({
-    hasPlan: false, mission: null, latestWorkout: null, lastTrainedSessionDate: null, ...data, activeSession: activeSummary,
+    hasPlan: false,
+    mission: null,
+    latestWorkout: null,
+    lastTrainedSessionDate: null,
+    ...data,
+    activeSession: activeSummary,
   });
+  const date = new Date().toLocaleDateString("en", { weekday: "long", day: "numeric", month: "long" });
+
   return (
     <div className="assistant-page">
-      <header className="mb-6">
-        <p className="lf-eyebrow mb-2">{new Date().toLocaleDateString("en", { weekday: "long", day: "numeric", month: "long" })}</p>
+      <header className="mb-5 sm:mb-7">
+        <p suppressHydrationWarning className="mb-1.5 text-sm font-medium text-muted">{date}</p>
         <h1 className="assistant-title">Today</h1>
       </header>
-      {data || activeSummary ? <>
-        <section className="relative isolate flex min-h-72 flex-col justify-end overflow-hidden rounded-[2rem] bg-card p-5 sm:min-h-80 sm:p-9">
-          <Image fill priority src="/images/fitness/strength-training.jpg" alt="" sizes="(max-width: 680px) 100vw, 864px" className="-z-20 object-cover object-center sepia-[.48] saturate-[.65]" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#291a15] via-[#452d22]/65 to-transparent" />
-          <p className="mb-2 text-xs font-bold uppercase tracking-[.15em] text-white/85">{action.eyebrow}</p>
-          <h2 className="max-w-lg font-display text-3xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">{action.sessionTitle}</h2>
-          <Link className="assistant-action mt-6 self-start" href={action.href}><Play size={17} aria-hidden="true" />{action.buttonLabel}</Link>
-        </section>
-        <section className="assistant-directory mt-4">
-          <h2 className="text-sm">{activeSummary ? "This session" : "Up next"}</h2>
-          <p className="mt-2 text-xl font-bold">{action.meta}</p>
-          <p className="mt-1 text-sm text-[#67534a]">{action.detail}</p>
-          <Link className="assistant-row mt-3" href={action.secondaryAction.href}>{action.secondaryAction.label}<ArrowUpRight size={18} /></Link>
-          {data?.latestWorkout && <Link className="assistant-row" href="/workouts">Workout history<ArrowUpRight size={18} /></Link>}
-        </section>
-      </> : error ? <p role="alert">Your plan could not be loaded. <Link className="underline" href="/workouts">Open Train</Link></p> : <p role="status">Loading your next session…</p>}
+      {data || activeSummary ? (
+        <>
+          <section className="grid overflow-hidden rounded-[1.75rem] border border-line bg-card sm:grid-cols-[1.15fr_1fr]">
+            <div className="relative aspect-[2.25] overflow-hidden bg-[#d9baab] sm:order-last sm:aspect-auto">
+              <Image fill priority src="/images/fitness/strength-training.jpg" alt="" sizes="(max-width: 639px) 100vw, 420px" className="object-cover object-[center_42%] sepia-[.23] saturate-[.78]" />
+            </div>
+            <div className="flex flex-col items-start justify-center p-5 sm:min-h-[20rem] sm:p-9">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[.14em] text-accent-strong">{action.eyebrow}</p>
+              <h2 className="max-w-sm font-display text-[1.85rem] font-semibold leading-none tracking-[-.045em] sm:text-[2.9rem]">{action.sessionTitle}</h2>
+              <Link className="assistant-action mt-5 sm:mt-7" href={action.href}>{action.buttonLabel}<ArrowRight size={18} aria-hidden="true" /></Link>
+            </div>
+          </section>
+          <section className="mt-4 rounded-[1.5rem] border border-line bg-[#efe5dc] p-4 sm:p-6">
+            <div className="flex items-start gap-3">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-card text-accent" aria-hidden="true"><History size={18} /></span>
+              <div className="min-w-0">
+                <h2 className="text-base font-semibold">{activeSummary ? "Workout in progress" : "Session details"}</h2>
+                <p className="mt-0.5 text-sm font-medium text-muted">{action.detail}</p>
+                {action.meta && <p className="mt-1 text-sm text-muted">{action.meta}</p>}
+              </div>
+            </div>
+          </section>
+          <div className="mt-2 grid gap-x-6 sm:grid-cols-2">
+            <Link className="assistant-row" href={action.secondaryAction.href}>{action.secondaryAction.label}<ChevronRight size={16} aria-hidden="true" /></Link>
+            {data?.latestWorkout && <Link className="assistant-row" href="/workouts#history">Workout history<ChevronRight size={16} aria-hidden="true" /></Link>}
+          </div>
+        </>
+      ) : error ? (
+        <p role="alert">Your plan could not be loaded. <Link className="underline" href="/workouts">Open Train</Link></p>
+      ) : (
+        <p role="status">Loading your next session…</p>
+      )}
     </div>
   );
 }

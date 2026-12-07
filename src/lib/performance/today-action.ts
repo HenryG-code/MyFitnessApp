@@ -153,7 +153,7 @@ export function resolveTodayPrimaryAction(input: {
       eyebrow: "Ready to train",
       buttonLabel: "Start a workout",
       href: "/workouts/new",
-      sessionTitle: "Quick workout session",
+      sessionTitle: "Start an open session",
       detail: `${input.latestWorkout.title} · ${formatLastTrainedDetail(
         input.latestWorkout.workout_date,
         todayDate,
@@ -174,7 +174,7 @@ export function resolveTodayPrimaryAction(input: {
     href: "/workouts/new",
     sessionTitle: "Your first workout",
     detail: "Add your first exercise in Quick log.",
-    meta: "Quick log",
+    meta: "",
     secondaryAction: {
       label: "Choose a training plan",
       href: "/training-plan",

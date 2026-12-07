@@ -69,7 +69,7 @@ export function WorkoutDetail({ workoutId }: WorkoutDetailProps) {
       <div className="space-y-5">
         <Link
           href="/workouts"
-          className="inline-flex items-center gap-2 rounded-2xl bg-stone-950 px-4 py-2 text-sm font-black text-white"
+          className="inline-flex items-center gap-2 rounded-2xl bg-card px-4 py-2 text-sm font-bold text-foreground"
         >
           <ArrowLeft className="size-4" />
           Back to workouts
@@ -88,29 +88,29 @@ export function WorkoutDetail({ workoutId }: WorkoutDetailProps) {
     <div className="mx-auto max-w-4xl space-y-5">
       <Link
         href="/workouts"
-        className="inline-flex items-center gap-2 rounded-2xl bg-stone-950 px-4 py-2 text-sm font-black text-white"
+        className="inline-flex items-center gap-2 rounded-2xl bg-card px-4 py-2 text-sm font-bold text-foreground"
       >
         <ArrowLeft className="size-4" />
         Back to workouts
       </Link>
 
-      <section className="rounded-[1.25rem] border border-line/80 bg-stone-950 p-4 text-white shadow-[0_24px_80px_rgba(23,33,28,0.18)] sm:p-5">
+      <section className="rounded-[1.25rem] border border-line/80 bg-card p-4 text-foreground sm:p-5">
         <p className="text-xs font-black uppercase tracking-[0.28em] text-sun">
           Workout details
         </p>
         <h1 className="mt-1.5 font-display text-2xl font-black tracking-tight sm:text-3xl">
           {workout.title}
         </h1>
-        <div className="mt-5 flex flex-wrap gap-3 text-sm font-bold text-stone-300">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2">
+        <div className="mt-5 flex flex-wrap gap-3 text-sm font-bold text-muted">
+          <span className="inline-flex items-center gap-2 rounded-full bg-surface px-3 py-2">
             <Dumbbell className="size-4" />
             Workout
           </span>
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2">
+          <span className="inline-flex items-center gap-2 rounded-full bg-surface px-3 py-2">
             <Clock className="size-4" />
             {formatDate(workout.workout_date)}
           </span>
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2">
+          <span className="inline-flex items-center gap-2 rounded-full bg-surface px-3 py-2">
             {workout.duration_minutes ?? 0} min
           </span>
         </div>

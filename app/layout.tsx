@@ -17,9 +17,9 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: "LogFit — Personal Performance OS",
+  title: "My Fitness App",
   description:
-    "LogFit is a personal performance OS for training, body progress, recovery, habits, and long-term consistency.",
+    "Your personal workout assistant. Plan your next session, log sets and see your progress.",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -31,19 +31,20 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    statusBarStyle: "black-translucent",
-    title: "LogFit",
+    statusBarStyle: "default",
+    title: "My Fitness App",
   },
   openGraph: {
-    title: "LogFit — Personal Performance OS",
+    title: "My Fitness App",
     description:
-      "Training, body progress, recovery, habits, and long-term consistency in one performance system.",
+      "Plan your next workout, log sets and see your progress.",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0b",
+  themeColor: "#f7f3ee",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({

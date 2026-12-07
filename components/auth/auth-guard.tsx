@@ -1,5 +1,6 @@
 "use client";
 
+import { ActiveWorkoutProvider } from "@/components/workout-mode/active-workout-context";
 import { AppShell } from "@/components/app-shell";
 import {
   createBrowserSupabaseClient,
@@ -62,9 +63,9 @@ export function AuthGuard({ children }: { children: ReactNode }) {
     return <main className="grid min-h-screen place-items-center" role="status">Checking your session…</main>;
   }
 
-  if (pathname === "/onboarding") {
-    return children;
-  }
-
-  return <AppShell user={user}>{children}</AppShell>;
+  return (
+    <ActiveWorkoutProvider key={user.id}>
+      {pathname === "/onboarding" ? children : <AppShell user={user}>{children}</AppShell>}
+    </ActiveWorkoutProvider>
+  );
 }

@@ -52,7 +52,7 @@ export function WorkoutMode() {
   );
   const [exerciseIndex, setExerciseIndex] = useState(draft?.exerciseIndex ?? 0);
   const [weight, setWeight] = useState(draft?.weight ?? 20);
-  const [reps, setReps] = useState(draft?.reps ?? 8);
+  const [reps, setReps] = useState(draft?.reps ?? queue[exerciseIndex]?.targetReps ?? 8);
   const [restUntil, setRestUntil] = useState<number | null>(draft?.restUntil ?? null);
   const resting = restUntil !== null;
   const [restRemaining, setRestRemaining] = useState(0);
@@ -66,6 +66,7 @@ export function WorkoutMode() {
     ExercisePerformance
   > | null>(null);
   const [startedAt] = useState(() => draft?.startedAt ?? Date.now());
+  const savingRef = useRef(false);
   const initializedRef = useRef<number | null>(draft?.exerciseIndex ?? null);
 
   const current = queue[exerciseIndex] as QueueExercise | undefined;
@@ -186,6 +187,8 @@ export function WorkoutMode() {
   }
 
   async function saveWorkout() {
+    if (savingRef.current) return;
+    savingRef.current = true;
     setSaving(true);
     setSaveError("");
 
@@ -196,7 +199,7 @@ export function WorkoutMode() {
         title: session.title,
         workout_date: getDateInputValue(),
         duration_minutes: Math.max(1, Math.round(elapsed / 60)),
-        notes: `LogFit Workout Mode — ${goal} plan.`,
+        notes: `My Fitness App Workout Mode — ${goal} plan.`,
         exercises: performed.map((exercise) => {
           const representativeSet = selectRepresentativeLoggedSet(
             exercise.logged
@@ -233,6 +236,7 @@ export function WorkoutMode() {
       setSaveError(
         error instanceof Error ? error.message : "Could not save the workout."
       );
+      savingRef.current = false;
       setSaving(false);
     }
   }
@@ -351,7 +355,7 @@ export function WorkoutMode() {
   return (
     <div className="workout-screen fixed inset-0 z-50 flex flex-col overflow-y-auto bg-background">
       {/* Top bar */}
-      <div className="mx-auto flex w-full max-w-xl items-center justify-between px-4 pb-1 pt-4">
+      <div className="mx-auto flex w-full max-w-xl items-center justify-between lg:max-w-4xl px-4 pb-1 pt-4">
         <button
           type="button"
           onClick={() => router.push("/dashboard")}
@@ -370,7 +374,7 @@ export function WorkoutMode() {
                   : exercise.logged.length >= exercise.targetSets ||
                       exercise.skipped
                     ? "w-2.5 bg-ready/70"
-                    : "w-2.5 bg-white/[0.12]"
+                    : "w-2.5 bg-line"
               }`}
             />
           ))}
@@ -381,52 +385,29 @@ export function WorkoutMode() {
       </div>
 
       {/* Core */}
-      <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-between px-4 pb-4">
+      <div className="workout-layout mx-auto flex w-full max-w-xl flex-1 flex-col justify-between gap-5 px-4 pb-4">
         <div className="pt-3">
-          <p className="lf-eyebrow text-accent-strong">
-            {current.timed
-              ? (current.durationMinutes ? `${current.durationMinutes} min block` : "Timed block")
-              : `Set ${setNumber} of ${current.targetSets}`}
-          </p>
-          <h1 className="mt-1 font-display text-[1.7rem] font-black leading-tight tracking-tight sm:text-3xl">
-            {current.name}
-          </h1>
+          <p className="lf-eyebrow">{session.title}</p>
+          <h1 className="mt-2 font-display text-4xl font-semibold leading-none tracking-tight sm:text-5xl">{current.name}</h1>
           {current.notes ? (
             <p className="mt-1 text-xs font-semibold text-muted">
               {current.notes}
             </p>
           ) : null}
 
-          {loggedSets}
-          {/* Set dots */}
-          {!current.timed ? (
-            <div className="mt-3 flex items-center gap-1.5">
-              {Array.from({ length: current.targetSets }).map((_item, index) => (
-                <span
-                  key={index}
-                  className={`grid size-7 place-items-center rounded-full text-[0.65rem] font-black transition ${
-                    index < current.logged.length
-                      ? "lf-tick bg-ready/15 text-ready"
-                      : index === current.logged.length
-                        ? "border border-accent/60 text-accent-strong"
-                        : "border border-line text-ink-dim"
-                  }`}
-                >
-                  {index < current.logged.length ? (
-                    <Check className="size-3.5" />
-                  ) : (
-                    index + 1
-                  )}
-                </span>
-              ))}
+          <div className="set-dial" style={{ backgroundImage: `conic-gradient(from -90deg, var(--accent) ${100 * setNumber / current.targetSets}%, var(--line) 0)` }}>
+            <div className="set-dial-face">
+              <span className="sr-only">{current.timed ? "Timed block" : `Set ${setNumber} of ${current.targetSets}`}</span>
+              <span aria-hidden="true" className="lf-eyebrow">{current.timed ? "Block" : "Current set"}</span>
+              <span aria-hidden="true" className="lf-num text-4xl font-medium">{current.timed ? current.durationMinutes ?? "–" : setNumber}</span>
+              <span className="text-xs text-muted" aria-hidden="true">{current.timed ? (current.durationMinutes ? "minutes" : "block") : `of ${current.targetSets}`}</span>
             </div>
-          ) : null}
-
+          </div>
           {/* Previous / Target */}
           <div className="mt-4 grid grid-cols-2 gap-2">
-            <div className="lf-inset p-3">
+            <div className="border-t border-line py-3">
               <p className="lf-eyebrow !text-[0.6rem]">Last session</p>
-              <p className="lf-num mt-1 text-sm font-black">
+              <p className="lf-num mt-1 text-lg font-semibold">
                 {previous
                   ? [previous.weight != null && `${previous.weight} kg`, previous.reps != null && `${previous.reps} reps`].filter(Boolean).join(" × ") || previous.workoutDate
                   : previousMap
@@ -434,15 +415,16 @@ export function WorkoutMode() {
                     : "…"}
               </p>
             </div>
-            <div className="lf-inset p-3">
+            <div className="border-t border-line py-3">
               <p className="lf-eyebrow !text-[0.6rem]">Target</p>
-              <p className="lf-num mt-1 text-sm font-black">
+              <p className="lf-num mt-1 text-lg font-semibold">
                 {current.timed
                   ? (current.durationMinutes ? `${current.durationMinutes} min` : "Complete")
                   : `${current.targetSets} × ${current.targetReps ?? "—"}`}
               </p>
             </div>
           </div>
+          {loggedSets}
         </div>
 
         {/* Action zone */}
@@ -452,7 +434,7 @@ export function WorkoutMode() {
               className={`lf-flash pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1 text-xs font-black ${
                 flash.startsWith("+")
                   ? "bg-ready/15 text-ready"
-                  : "bg-white/[0.08] text-foreground"
+                  : "bg-surface text-foreground"
               }`}
               role="status"
             >
@@ -466,7 +448,7 @@ export function WorkoutMode() {
               <p className="lf-num mt-1 font-display text-5xl font-black tabular-nums">
                 {formatClock(restRemaining)}
               </p>
-              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-line">
                 <div
                   className="h-full rounded-full bg-accent transition-all duration-1000 ease-linear"
                   style={{
@@ -485,7 +467,7 @@ export function WorkoutMode() {
                 <button
                   type="button"
                   onClick={() => setRestUntil(null)}
-                  className="lf-press rounded-xl bg-white/[0.08] py-3 text-sm font-black transition hover:bg-white/[0.14]"
+                  className="lf-press rounded-xl bg-surface py-3 text-sm font-black transition hover:bg-line"
                 >
                   Skip rest
                 </button>
@@ -501,7 +483,7 @@ export function WorkoutMode() {
                     display={
                       weight % 1 === 0 ? String(weight) : weight.toFixed(1)
                     }
-                    onChange={setWeight}
+                    onChange={value => { initializedRef.current = exerciseIndex; setWeight(value); }}
                     step={2.5}
                     inputMode="decimal"
                   />
@@ -509,7 +491,7 @@ export function WorkoutMode() {
                     label="Reps"
                     value={reps}
                     display={String(reps)}
-                    onChange={(next) => setReps(Math.round(next))}
+                    onChange={value => { initializedRef.current = exerciseIndex; setReps(Math.round(value)); }}
                     step={1}
                     inputMode="numeric"
                   />

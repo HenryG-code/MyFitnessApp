@@ -7,7 +7,6 @@ import { getUserDisplayName } from "@/src/lib/auth/user";
 import { createBrowserSupabaseClient } from "@/src/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
 import { Activity, Dumbbell, Home, LayoutGrid, TrendingUp } from "lucide-react";
-import { ActiveWorkoutProvider } from "@/components/workout-mode/active-workout-context";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -123,9 +122,9 @@ export function AppShell({
   return (
     <div className="min-h-screen text-foreground">
       <NotificationCoordinator />
-      <aside hidden={pathname === "/workouts/live"} inert={pathname === "/workouts/live"} className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line bg-surface/80 px-4 py-5 backdrop-blur-xl lg:flex">
+      <aside hidden={pathname === "/workouts/live"} inert={pathname === "/workouts/live"} className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line bg-card px-4 py-5 backdrop-blur-xl lg:flex">
         <Link href="/dashboard" className="flex items-center gap-3 px-2">
-          <span className="grid size-10 place-items-center rounded-xl bg-accent text-white shadow-[0_6px_20px_rgba(240,71,46,0.35)]">
+          <span className="grid size-10 place-items-center rounded-full bg-surface text-accent">
             <Activity className="size-5" />
           </span>
           <span>
@@ -159,10 +158,10 @@ export function AppShell({
         </div>
       </aside>
 
-      <main className="mx-auto w-full max-w-7xl px-4 pb-24 pt-4 sm:px-6 lg:ml-64 lg:w-[calc(100%-16rem)] lg:px-8 lg:pb-10 lg:pt-6">
+      <main className="assistant-main mx-auto w-full max-w-7xl px-4 sm:px-6 lg:ml-64 lg:w-[calc(100%-16rem)] lg:px-8">
         <header inert={pathname === "/workouts/live"} className="mb-4 flex items-center justify-between gap-3 lg:hidden">
           <Link href="/dashboard" className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-accent text-white shadow-[0_6px_20px_rgba(240,71,46,0.3)]">
+            <span className="grid size-9 place-items-center rounded-full bg-surface text-accent">
               <Activity className="size-[1.05rem]" />
             </span>
             <span className="font-display text-base font-black tracking-tight">
@@ -170,7 +169,7 @@ export function AppShell({
             </span>
           </Link>
         </header>
-        <ActiveWorkoutProvider key={user.id}>{children}</ActiveWorkoutProvider>
+        {children}
       </main>
       {pathname !== "/workouts/live" && <BackToTopButton />}
       {pathname !== "/workouts/live" && <Navigation pathname={pathname} mobile />}

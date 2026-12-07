@@ -33,6 +33,7 @@ export async function fetchLastPerformanceMap(limitWorkouts = 30) {
     .select("id, workout_date")
     .eq("user_id", user.id)
     .order("workout_date", { ascending: false })
+    .order("created_at", { ascending: false })
     .limit(limitWorkouts);
 
   if (error) {
@@ -55,20 +56,21 @@ export async function fetchLastPerformanceMap(limitWorkouts = 30) {
     throw new Error(exercisesError.message);
   }
 
-  const dateByWorkout = new Map(
-    workouts.map((workout) => [workout.id, workout.workout_date])
-  );
+  const workoutOrder = new Map(workouts.map((workout, index) => [workout.id, index]));
+  const latestIndexByExercise = new Map<string, number>();
   const map = new Map<string, ExercisePerformance>();
 
   (exercises as WorkoutExercise[]).forEach((exercise) => {
     const key = normalizeExerciseName(exercise.exercise_name);
-    const workoutDate = dateByWorkout.get(exercise.workout_id) ?? "";
-    const existing = map.get(key);
+    const workoutIndex = workoutOrder.get(exercise.workout_id);
+    if (workoutIndex === undefined) return;
 
-    if (!existing || workoutDate > existing.workoutDate) {
+    const latestIndex = latestIndexByExercise.get(key);
+    if (latestIndex === undefined || workoutIndex < latestIndex) {
+      latestIndexByExercise.set(key, workoutIndex);
       map.set(key, {
         exerciseName: exercise.exercise_name,
-        workoutDate,
+        workoutDate: workouts[workoutIndex].workout_date,
         sets: exercise.sets,
         reps: exercise.reps,
         weight: exercise.weight,

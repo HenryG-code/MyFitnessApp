@@ -8,7 +8,7 @@ type FitnessCardProps = {
 export function FitnessCard({ children, className = "" }: FitnessCardProps) {
   return (
     <section
-      className={`liftlog-card-motion rounded-[1.25rem] border border-transparent bg-gradient-to-br from-card/95 via-card/85 to-surface/80 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.36)] ring-1 ring-white/[0.04] backdrop-blur transition duration-200 sm:rounded-[1.5rem] sm:p-5 ${className}`}
+      className={`liftlog-card-motion rounded-[1.25rem] border border-line bg-card p-4 shadow-[0_6px_24px_rgba(43,27,22,0.05)] transition duration-200 sm:rounded-[1.5rem] sm:p-5 ${className}`}
     >
       {children}
     </section>
@@ -37,7 +37,7 @@ export function MetricCard({
   tone = "yellow",
 }: MetricCardProps) {
   return (
-    <FitnessCard className="bg-gradient-to-br from-card/95 via-surface/85 to-white/[0.035] hover:shadow-[0_28px_80px_rgba(0,0,0,0.46)]">
+    <FitnessCard className="bg-gradient-to-br from-card/95 via-surface/85 to-white/[0.035] ">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-[0.65rem] font-black uppercase tracking-[0.16em] text-muted sm:text-xs">

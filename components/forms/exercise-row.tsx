@@ -38,15 +38,12 @@ export function ExerciseRow({
   const name = useWatch({ control, name: `exercises.${index}.exercise_name` });
   const previous = history?.get(normalizeExerciseName(name ?? ""));
   return (
-    <div className="liftlog-slide-in rounded-2xl border border-white/[0.07] bg-black/15 p-2.5 transition hover:border-white/[0.12] sm:p-4">
+    <div className="liftlog-slide-in rounded-2xl border border-line bg-card p-2.5 transition hover:border-accent/30 sm:p-4">
       <div className="flex items-start gap-2">
-        <span className="lf-num grid size-10 shrink-0 place-items-center rounded-xl border border-white/[0.08] bg-white/[0.035] text-[0.68rem] font-black text-accent-strong">
-          {String(index + 1).padStart(2, "0")}
-        </span>
         <div className="min-w-0 flex-1">
           <input
             aria-label={`Exercise ${index + 1} name`}
-            className="min-h-10 w-full border-0 border-b border-line bg-transparent px-1 py-1 font-display text-base font-black outline-none transition placeholder:text-ink-dim/50 focus:border-accent sm:text-lg"
+            className="min-h-11 w-full border-0 border-b border-line bg-transparent px-1 py-1 font-display text-base font-black outline-none transition placeholder:text-muted focus:border-accent sm:text-lg"
             placeholder="Exercise or movement"
             {...register(`exercises.${index}.exercise_name`)}
           />
@@ -62,7 +59,7 @@ export function ExerciseRow({
             type="button"
             onClick={onRemove}
             aria-label={`Remove exercise ${index + 1}`}
-            className="lf-press grid size-10 shrink-0 place-items-center rounded-xl text-ink-dim transition hover:bg-strain/10 hover:text-strain sm:inline-flex sm:w-auto sm:gap-2 sm:px-3"
+            className="lf-press grid size-11 shrink-0 place-items-center rounded-xl text-ink-dim transition hover:bg-strain/10 hover:text-strain sm:inline-flex sm:w-auto sm:gap-2 sm:px-3"
           >
             <Trash2 className="size-4" />
             <span className="hidden text-xs font-black sm:inline">Remove</span>

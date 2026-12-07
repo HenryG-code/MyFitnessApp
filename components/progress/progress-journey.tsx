@@ -82,7 +82,7 @@ function StrengthLab({ trends }: { trends: StrengthTrend[] }) {
       <div className="relative">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-white shadow-[0_8px_28px_rgba(240,71,46,0.28)]">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-white">
               <Gauge className="size-5" />
             </span>
             <div className="min-w-0">
@@ -96,7 +96,7 @@ function StrengthLab({ trends }: { trends: StrengthTrend[] }) {
         </div>
 
         <div
-          className="mt-3 grid min-w-0 grid-cols-4 gap-1 rounded-xl border border-line bg-black/15 p-1"
+          className="mt-3 grid min-w-0 grid-cols-4 gap-1 rounded-xl border border-line bg-surface p-1"
           aria-label="Tracked one-rep max lift"
         >
           {ONE_REP_MAX_LIFTS.map((lift) => {
@@ -113,7 +113,7 @@ function StrengthLab({ trends }: { trends: StrengthTrend[] }) {
                 onClick={() => setSelectedLift(lift.id)}
                 className={`lf-press flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-1 text-[0.62rem] font-black transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 ${
                   isSelected
-                    ? "bg-accent text-white shadow-[0_6px_18px_rgba(240,71,46,0.28)]"
+                    ? "bg-accent text-white"
                     : "text-muted hover:bg-white/[0.05] hover:text-foreground"
                 }`}
               >
@@ -178,7 +178,7 @@ function StrengthLab({ trends }: { trends: StrengthTrend[] }) {
           </div>
 
           <div className="mt-3 grid min-w-0 grid-cols-2 gap-2">
-            <label className="min-w-0 rounded-xl border border-line bg-black/20 px-3 py-2 transition focus-within:border-accent/70 focus-within:ring-1 focus-within:ring-accent/25">
+            <label className="min-w-0 rounded-xl border border-line bg-card px-3 py-2 transition focus-within:border-accent/70 focus-within:ring-1 focus-within:ring-accent/25">
               <span className="block text-[0.56rem] font-black uppercase tracking-wider text-ink-dim">
                 Weight
               </span>
@@ -195,7 +195,7 @@ function StrengthLab({ trends }: { trends: StrengthTrend[] }) {
                 <span className="text-[0.62rem] font-black text-muted">kg</span>
               </span>
             </label>
-            <label className="min-w-0 rounded-xl border border-line bg-black/20 px-3 py-2 transition focus-within:border-accent/70 focus-within:ring-1 focus-within:ring-accent/25">
+            <label className="min-w-0 rounded-xl border border-line bg-card px-3 py-2 transition focus-within:border-accent/70 focus-within:ring-1 focus-within:ring-accent/25">
               <span className="block text-[0.56rem] font-black uppercase tracking-wider text-ink-dim">
                 Clean reps
               </span>
@@ -368,10 +368,7 @@ export function ProgressJourney() {
   return (
     <div className="mx-auto max-w-4xl space-y-3">
       <header className="lf-rise">
-        <p className="lf-eyebrow">Progress</p>
-        <h1 className="mt-1 font-display text-[1.55rem] font-black leading-tight tracking-tight sm:text-3xl">
-          Your journey
-        </h1>
+        <h2 className="font-display text-2xl font-bold">Training trends</h2>
       </header>
 
       {!hasAnything ? (

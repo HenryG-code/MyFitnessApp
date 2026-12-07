@@ -25,7 +25,7 @@ export function AuthPageShell({
 }: AuthPageShellProps) {
   return (
     <main className="min-h-screen overflow-hidden px-4 py-6 sm:px-6 lg:p-6">
-      <div className="mx-auto grid min-h-[calc(100vh-3rem)] max-w-7xl overflow-hidden rounded-[2.4rem] border border-white/10 bg-card/80 shadow-[0_34px_120px_rgba(0,0,0,0.36)] backdrop-blur xl:grid-cols-[0.92fr_1.08fr]">
+      <div className="mx-auto grid min-h-[calc(100vh-3rem)] max-w-7xl overflow-hidden rounded-[2.4rem] border border-line bg-card xl:grid-cols-[0.92fr_1.08fr]">
         <section className="flex items-center px-5 py-8 sm:px-8 lg:px-12">
           <div className="w-full max-w-md">
             <Link href="/dashboard" className="inline-flex items-center gap-3">
@@ -34,7 +34,7 @@ export function AuthPageShell({
               </span>
               <span>
                 <span className="block font-display text-xl font-black">
-                  LogFit
+                  My Fitness App
                 </span>
                 <span className="text-sm font-medium text-muted">
                   Private fitness dashboard
@@ -42,7 +42,7 @@ export function AuthPageShell({
               </span>
             </Link>
 
-            <div className="mt-10 rounded-[2rem] border border-white/10 bg-white/[0.04] p-5 shadow-[0_20px_70px_rgba(0,0,0,0.20)] sm:p-6">
+            <div className="mt-10 rounded-[2rem] border border-line bg-background p-5 sm:p-6">
               <p className="text-xs font-black uppercase tracking-[0.28em] text-accent">
                 Account
               </p>
@@ -73,7 +73,7 @@ export function AuthPageShell({
           <div className="absolute inset-0 bg-gradient-to-r from-card via-card/35 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/45" />
           <div className="absolute inset-x-8 bottom-8 rounded-[2rem] border border-white/15 bg-black/35 p-6 text-white shadow-2xl backdrop-blur-md">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-xs font-black uppercase tracking-[0.18em] text-sun">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-xs font-black uppercase tracking-[0.18em] text-[#ffccb6]">
               <Sparkles className="size-4" />
               {imageEyebrow}
             </span>
