@@ -18,8 +18,8 @@ The screenshots show the redesigned web app with synthetic workout history.
 
 [Today on desktop](public/screenshots/today-desktop.png) ·
 [Workout Mode on desktop](public/screenshots/workout-desktop.png) ·
-[Progress on desktop](public/screenshots/progress-desktop.png) ·
-[More on desktop](public/screenshots/more-desktop.png) ·
+[Progress on a phone](public/screenshots/progress-phone.png) · [Progress on desktop](public/screenshots/progress-desktop.png) ·
+[Eight-week workout calendar](public/screenshots/training-calendar.png) · [More on desktop](public/screenshots/more-desktop.png) ·
 [Sign-in on desktop](public/screenshots/login-desktop.png)
 
 ## Photo credits
@@ -35,11 +35,13 @@ The web app uses photography under the [Pexels license](https://www.pexels.com/l
 ## Find your way around
 
 - **Today (`/dashboard`)** shows the next session, the last time you trained it,
-  and one button to start or resume. If you have no plan, it opens Quick log.
+  and one button to start or resume. Tap a date in the week strip to open its
+  logged sessions. If you have no plan, Today opens Quick log.
 - **Train (`/workouts`)** brings guided Workout Mode, Quick log, workout
   history, training plans, the running coach, warm-ups, and the rest timer
   together.
-- **Progress (`/progress`)** groups training trends, readiness and consistency,
+- **Progress (`/progress`)** shows training time in a seven-day tile chart and workout days in an
+  eight-week calendar. It also groups strength trends, readiness and consistency,
   the body and muscle map, weekly reports, and the full weight tracker.
 - **More (`/more`)** links to recipes, the meal planner, the grocery list,
   habits, recovery tools, settings, and Connected Health.

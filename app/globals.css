@@ -527,3 +527,65 @@ a[href]:active {
   .workout-layout .set-dial { margin: 1.5rem 0; width: 10.5rem; }
 }
 @media (max-width: 639px) { .assistant-action { width: 100%; } }
+
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: .2rem;
+  padding: .25rem;
+  background: var(--card);
+  border-radius: 1.4rem;
+}
+.week-strip button {
+  display: flex;
+  min-height: 58px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .23rem;
+  border-radius: 1.05rem;
+  color: var(--muted);
+}
+.week-strip button[aria-current="date"] { background: #f8dfd7; color: #54251e; }
+.week-strip button[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
+.week-strip button:disabled { color: #766c67; }
+.week-dot { height: 4px; width: 4px; border-radius: 50%; }
+.week-dot.has-workout { background: var(--accent); }
+
+.training-pulse { box-shadow: 0 10px 28px #55423b0a; }
+.training-pulse-layout { display: grid; gap: 1rem; align-items: end; }
+.week-switch { display: flex; gap: .15rem; border-radius: 999px; background: var(--background); padding: .2rem; }
+.week-switch button { min-height: 44px; border-radius: 999px; padding: .4rem .7rem; color: var(--muted); font-size: .75rem; font-weight: 650; }
+.week-switch button[aria-pressed="true"] { background: #fff; color: var(--accent-strong); box-shadow: 0 2px 8px #55423b13; }
+.training-matrix { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .15rem; }
+.training-matrix button {
+  display: grid;
+  justify-items: center;
+  gap: .4rem;
+  padding: .4rem .14rem;
+  border-radius: .65rem;
+  color: var(--muted);
+}
+.training-matrix button[aria-pressed="true"] { background: #f8dfd7; color: var(--accent-strong); }
+.training-stack { display: flex; width: min(100%, 1.65rem); flex-direction: column-reverse; gap: .2rem; }
+.training-stack span { height: .66rem; border-radius: .18rem; background: #efe8e4; }
+.training-stack .filled { background: #d36f5c; }
+.training-stack .filled:nth-child(-n+3) { background: #a74434; }
+.training-stack .filled:nth-child(n+7) { background: #ef9f8d; }
+@media (min-width: 640px) {
+  .training-pulse-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+}
+
+.training-calendar { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0 .28rem; }
+.training-calendar th { color: var(--muted); font-size: .65rem; font-weight: 550; }
+.training-calendar th:first-child { width: 3.2rem; text-align: left; }
+.calendar-cell {
+  display: block;
+  width: .92rem;
+  height: .92rem;
+  border-radius: .26rem;
+  background: #efe8e4;
+}
+.training-calendar .calendar-cell { margin-inline: auto; width: min(80%, 1.8rem); }
+.calendar-cell.trained { background: var(--accent); }
+.calendar-cell.future { border: 1px dashed var(--line); background: transparent; }

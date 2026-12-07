@@ -1,5 +1,6 @@
 "use client";
 
+import { WeekStrip } from "./week-strip";
 import { useActiveWorkout } from "@/components/workout-mode/active-workout-context";
 import { fetchTodaySession } from "@/src/lib/performance/today";
 import { resolveTodayPrimaryAction } from "@/src/lib/performance/today-action";
@@ -41,10 +42,11 @@ export function Today() {
         <p suppressHydrationWarning className="mb-1.5 text-sm font-medium text-muted">{date}</p>
         <h1 className="assistant-title">Today</h1>
       </header>
+      <WeekStrip workouts={data?.weekWorkouts} />
       {data || activeSummary ? (
         <>
           <section className="today-session grid overflow-hidden rounded-[2rem] bg-card sm:grid-cols-[1fr_1.02fr]">
-            <div className="today-photo relative aspect-[2.05] overflow-hidden sm:order-last sm:aspect-auto">
+            <div className="today-photo relative aspect-[2.7] overflow-hidden sm:order-last sm:aspect-auto">
               <Image fill priority src={sessionPhoto} alt="" sizes="(max-width: 639px) calc(100vw - 32px), 440px" className="object-cover object-[center_40%]" />
             </div>
             <div className="flex flex-col items-start justify-center px-5 py-5 sm:min-h-[23rem] sm:px-10 sm:py-9">

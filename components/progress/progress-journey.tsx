@@ -1,5 +1,8 @@
 "use client";
 
+import { TrainingCalendar } from "./training-calendar";
+import { TrainingPulse } from "./training-pulse";
+
 import { WeightTrendChart } from "@/components/charts/weight-trend-chart";
 import { getDateDaysAgo } from "@/src/lib/habits/queries";
 import {
@@ -36,7 +39,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 
 type ProgressTab = "journey" | "weight" | "strength" | "consistency";
 
@@ -250,7 +253,7 @@ type ProgressData = {
   exercises: DatedExercise[];
 };
 
-export function ProgressJourney() {
+export function ProgressJourney({ shortcuts }: { shortcuts: ReactNode }) {
   const [tab, setTab] = useState<ProgressTab>("journey");
   const [data, setData] = useState<ProgressData | null>(null);
   const [error, setError] = useState("");
@@ -330,18 +333,7 @@ export function ProgressJourney() {
 
     const trends: StrengthTrend[] = buildStrengthTrends(data.exercises);
 
-    // Active days per week, last 8 weeks.
-    const weeks = Array.from({ length: 8 }, (_item, index) => {
-      const start = getDateDaysAgo((7 - index) * 7 + 6);
-      const end = getDateDaysAgo((7 - index) * 7);
-      const days = new Set(
-        activeDates.filter((date) => date >= start && date <= end)
-      ).size;
-
-      return { start, days };
-    });
-
-    return { summary, milestones, trends, bestStreak, weeks };
+    return { summary, milestones, trends, bestStreak };
   }, [data]);
 
   if (isLoading) {
@@ -356,18 +348,22 @@ export function ProgressJourney() {
 
   if (error || !data || !derived) {
     return (
-      <p className="lf-panel mx-auto max-w-4xl p-5 text-sm font-bold text-strain">
-        {error || "Could not load progress data."}
-      </p>
+      <div className="space-y-4">
+        <p className="lf-panel p-5 text-sm font-bold text-strain">{error || "Could not load progress data."}</p>
+        {shortcuts}
+      </div>
     );
   }
 
-  const { summary, milestones, trends, bestStreak, weeks } = derived;
+  const { summary, milestones, trends, bestStreak } = derived;
   const hasAnything = data.weights.length > 0 || data.workouts.length > 0;
 
   return (
     <div className="mx-auto max-w-4xl space-y-3">
-      <header className="lf-rise">
+      <TrainingPulse workouts={data.workouts} />
+      {shortcuts}
+
+      <header className="lf-rise pt-3">
         <h2 className="font-display text-2xl font-bold">Training trends</h2>
       </header>
 
@@ -471,7 +467,7 @@ export function ProgressJourney() {
                 onClick={() => setTab(id)}
                 className={`lf-press rounded-lg py-2 text-xs font-bold transition sm:text-sm ${
                   tab === id
-                    ? "bg-white/[0.09] text-foreground"
+                    ? "bg-card text-foreground shadow-sm"
                     : "text-muted hover:text-foreground"
                 }`}
               >
@@ -617,28 +613,7 @@ export function ProgressJourney() {
                   </p>
                 </div>
               </div>
-              <p className="lf-eyebrow mt-4 !text-[0.6rem]">
-                Active days per week · last 8 weeks
-              </p>
-              <div className="mt-2 flex h-24 items-end gap-1.5">
-                {weeks.map((week) => (
-                  <div
-                    key={week.start}
-                    className="flex flex-1 flex-col items-center gap-1"
-                  >
-                    <div
-                      className={`w-full rounded-t-md ${week.days >= 3 ? "bg-accent" : week.days > 0 ? "bg-accent/45" : "bg-white/[0.06]"}`}
-                      style={{
-                        height: `${Math.max(6, (week.days / 7) * 100)}%`,
-                      }}
-                      title={`${week.days} active days`}
-                    />
-                    <span className="lf-num text-[0.6rem] font-bold text-ink-dim">
-                      {week.days}
-                    </span>
-                  </div>
-                ))}
-              </div>
+              <TrainingCalendar workouts={data.workouts} />
             </section>
           ) : null}
         </>
