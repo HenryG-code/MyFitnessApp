@@ -1,5 +1,5 @@
-import { CommandCenter } from "@/components/dashboard/command-center";
+import { Today } from "@/components/dashboard/today";
 
 export default function DashboardPage() {
-  return <CommandCenter />;
+  return <Today />;
 }

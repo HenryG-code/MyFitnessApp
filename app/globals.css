@@ -474,3 +474,21 @@ a[href]:active {
     transform: none !important;
   }
 }
+
+/* Shared workout assistant surfaces */
+.assistant-tabs, .assistant-rail { display: flex; }
+.assistant-tabs { position: fixed; inset: auto 0 0; z-index: 40; padding-bottom: env(safe-area-inset-bottom); background: #101012; border-top: 1px solid var(--line); }
+.assistant-tabs a, .assistant-rail a { display: flex; align-items: center; gap: .65rem; min-height: 48px; color: #b8b5af; font-weight: 700; }
+.assistant-tabs a { flex: 1; flex-direction: column; justify-content: center; gap: .2rem; padding: .55rem 0; font-size: .75rem; }
+.assistant-rail { flex-direction: column; margin-top: 2.5rem; gap: .35rem; }
+.assistant-rail a { border-radius: .75rem; padding: 0 1rem; }
+.assistant-rail a[aria-current] { background: #29201d; }
+.assistant-tabs a[aria-current], .assistant-rail a[aria-current] { color: var(--accent-strong); }
+.assistant-page { max-width: 54rem; margin-inline: auto; padding-top: clamp(.75rem, 3vw, 2.5rem); }
+.assistant-title { font-family: var(--font-archivo), sans-serif; font-size: clamp(2.3rem, 5vw, 4.25rem); line-height: 1.02; letter-spacing: -.055em; font-weight: 800; }
+.assistant-action { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: .8rem; padding: .75rem 1.4rem; border-radius: .75rem; background: var(--accent-strong); color: #1c100d; font-weight: 800; }
+.assistant-row { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); font-weight: 650; }
+.assistant-row:hover { color: var(--accent-strong); }
+:where(a,button,input,select,textarea,summary):focus-visible { outline: 3px solid #ffd1be !important; outline-offset: 3px; }
+@media (min-width: 1024px) { .assistant-tabs { display: none; } }
+@media (max-width: 639px) { .assistant-action { width: 100%; } }
