@@ -6,8 +6,7 @@ your workouts are progressing. Nutrition, habits, and recovery tools support
 that routine. The Expo companion syncs Apple Health and Android Health Connect
 data to the same account.
 
-Previously named LogFit. The current app and screenshots may still show the
-previous name while the redesign is in progress.
+Previously named LogFit. The live app may still show the previous name.
 
 Live demo: https://fitness.weblytics.co.za
 
@@ -26,44 +25,6 @@ The current app is organised into two areas:
 All performance insights are deterministic calculations from the user's own
 activity. No AI, paid recipe/grocery APIs, payment SDKs, or scraping workflows
 are used, and guidance is framed as fitness support, not medical advice.
-
-## Screenshots
-
-Portfolio screenshots are stored in `public/screenshots/`.
-
-| Command Centre | Workout Mode |
-| --- | --- |
-| ![My Fitness App dashboard](public/screenshots/dashboard.png) | ![My Fitness App workout tracker](public/screenshots/workouts.png) |
-
-| Recipes | Meal Planner |
-| --- | --- |
-| ![My Fitness App healthy recipes](public/screenshots/recipes.png) | ![My Fitness App meal planner](public/screenshots/meal-planner.png) |
-
-| Grocery List | Training Plan |
-| --- | --- |
-| ![My Fitness App grocery list](public/screenshots/grocery-list.png) | ![My Fitness App suggested training plan](public/screenshots/training-plan.png) |
-
-| Login | Register |
-| --- | --- |
-| ![My Fitness App login screen](public/screenshots/login.png) | ![My Fitness App register screen](public/screenshots/register.png) |
-
-Additional screenshot placeholders to capture later:
-
-- `public/screenshots/body.png`
-- `public/screenshots/progress.png`
-- `public/screenshots/report.png`
-- `public/screenshots/weight.png`
-- `public/screenshots/habits.png`
-- `public/screenshots/settings.png`
-
-Recommended capture flow:
-
-1. Deploy the app or run it locally with `npm run dev`.
-2. Log in with a demo Supabase account.
-3. Seed a few safe demo entries for weight, habits, and workouts.
-4. Capture each page at the same desktop width, then repeat a few mobile shots
-   if desired.
-5. Save screenshots with consistent lowercase kebab-case filenames.
 
 ## Perform Screens
 
