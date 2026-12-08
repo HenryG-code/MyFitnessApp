@@ -5,6 +5,8 @@ Tailwind CSS. It helps you decide what to train next, log sets during the
 session, and see what you did last time. The Expo companion syncs Apple Health
 and Android Health Connect data to the same account.
 
+The app was previously named LogFit. The live site may still show that name.
+
 [Live web app](https://fitness.weblytics.co.za) ·
 [GitHub repository](https://github.com/HenryG-code/MyFitnessApp)
 
@@ -495,9 +497,9 @@ store payment information, or run payment webhooks.
 ## PWA Install Support
 
 My Fitness App includes a web app manifest and install metadata so supported browsers
-can install it without an app store. The Settings page includes an Install
-My Fitness App card with an `Install app` button where the browser exposes the install
-prompt, plus manual instructions for browsers that do not.
+can install it without an app store. In Settings, use the installation card
+for browser-specific instructions. It shows an `Install app` button when
+your browser supports the install prompt.
 
 - Android: Chrome menu > Install app or Add to Home Screen.
 - iPhone: Safari > Share > Add to Home Screen.
@@ -540,7 +542,7 @@ characters, and redeploy.
 
 ## Sharing
 
-Settings includes a Share My Fitness App card. It uses the device-native share sheet
+Settings includes an app-sharing card. It uses the device-native share sheet
 when available and provides direct WhatsApp, Telegram, SMS, email, and copy-link
 fallbacks.
 
