@@ -39,29 +39,29 @@ export function WeightTrendChart({ data }: { data: WeightPoint[] }) {
             dataKey="logged_at"
             axisLine={false}
             tickLine={false}
-            tick={{ fill: "#a8a29e", fontSize: 12, fontWeight: 700 }}
+            tick={{ fill: "var(--muted)", fontSize: 12, fontWeight: 700 }}
           />
           <YAxis
             axisLine={false}
             domain={["dataMin - 1", "dataMax + 1"]}
             tickLine={false}
-            tick={{ fill: "#a8a29e", fontSize: 12, fontWeight: 700 }}
+            tick={{ fill: "var(--muted)", fontSize: 12, fontWeight: 700 }}
           />
           <Tooltip
             contentStyle={{
-              background: "#18181f",
-              color: "#f8fafc",
-              border: "1px solid #2a2a33",
+              background: "var(--card)",
+              color: "var(--foreground)",
+              border: "1px solid var(--line)",
               borderRadius: "18px",
-              boxShadow: "0 18px 50px rgba(0,0,0,0.35)",
+              boxShadow: "0 18px 50px rgba(43,27,22,.12)",
             }}
           />
           <Line
             type="monotone"
             dataKey="weight_kg"
-            stroke="#dc2626"
+            stroke="var(--accent)"
             strokeWidth={4}
-            dot={{ fill: "#f97316", strokeWidth: 0, r: 5 }}
+            dot={{ fill: "var(--sun)", strokeWidth: 0, r: 5 }}
             activeDot={{ r: 7 }}
             name="Weight"
             unit=" kg"

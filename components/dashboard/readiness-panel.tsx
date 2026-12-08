@@ -30,7 +30,7 @@ function ReadinessRing({ readiness }: { readiness: Readiness }) {
           cy="60"
           r={radius}
           fill="none"
-          stroke="rgba(255,255,255,0.07)"
+          stroke="var(--line)"
           strokeWidth="8"
         />
         <circle

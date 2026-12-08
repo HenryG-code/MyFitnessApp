@@ -5,8 +5,9 @@ import { NextResponse, type NextRequest } from "next/server";
 const protectedPrefixes = [
   "/dashboard",
   "/workouts",
-  "/body",
   "/progress",
+  "/more",
+  "/body",
   "/report",
   "/weight",
   "/habits",
@@ -14,6 +15,9 @@ const protectedPrefixes = [
   "/meal-planner",
   "/grocery-list",
   "/training-plan",
+  "/running-plan",
+  "/warm-up",
+  "/onboarding",
   "/settings",
 ];
 

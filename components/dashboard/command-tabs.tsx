@@ -50,7 +50,7 @@ export function CommandTabs({
             onClick={() => setTab(id)}
             className={`lf-press rounded-lg py-2 text-xs font-bold transition sm:text-sm ${
               tab === id
-                ? "bg-white/[0.09] text-foreground shadow-sm"
+                ? "bg-card text-foreground shadow-sm"
                 : "text-muted hover:text-foreground"
             }`}
           >

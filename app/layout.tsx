@@ -1,25 +1,26 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Archivo, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
   display: "swap",
   variable: "--font-inter",
 });
 
-const archivo = Archivo({
-  subsets: ["latin"],
+const archivo = localFont({
+  src: "./fonts/archivo-latin.woff2",
+  weight: "100 900",
   display: "swap",
-  weight: ["500", "600", "700", "800", "900"],
   variable: "--font-archivo",
 });
 
 export const metadata: Metadata = {
-  title: "LogFit — Personal Performance OS",
+  title: "MyFitnessApp",
   description:
-    "LogFit is a personal performance OS for training, body progress, recovery, habits, and long-term consistency.",
+    "Your personal workout assistant. Plan your next session, log sets and see your progress.",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -31,19 +32,20 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    statusBarStyle: "black-translucent",
-    title: "LogFit",
+    statusBarStyle: "default",
+    title: "MyFitnessApp",
   },
   openGraph: {
-    title: "LogFit — Personal Performance OS",
+    title: "MyFitnessApp",
     description:
-      "Training, body progress, recovery, habits, and long-term consistency in one performance system.",
+      "Plan your next workout, log sets and see your progress.",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0b",
+  themeColor: "#f1efed",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({

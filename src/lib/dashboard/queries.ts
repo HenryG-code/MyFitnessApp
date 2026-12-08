@@ -118,7 +118,7 @@ async function getAuthenticatedUserId() {
   return { supabase, userId: user.id };
 }
 
-function getStartOfWeekDate() {
+export function getStartOfWeekDate() {
   const now = new Date();
   const start = new Date(now);
   start.setHours(0, 0, 0, 0);

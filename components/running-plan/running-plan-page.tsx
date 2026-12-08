@@ -499,7 +499,7 @@ function ActiveRunningPlan({
           {week.sessions.map((session, index) => {
             const isComplete = plan.completedSessions.includes(session.id);
             return (
-              <FitnessCard key={session.id} className={`min-w-0 !p-3 sm:!p-4 ${isComplete ? "border-ready/25 opacity-75" : index === plan.completedSessions.length ? "border-accent/35" : ""}`}>
+              <FitnessCard key={session.id} className={`min-w-0 !p-3 sm:!p-4 ${isComplete ? "border-ready/25" : index === plan.completedSessions.length ? "border-accent/35" : ""}`}>
                 <div className="flex min-w-0 items-start gap-3">
                   <span className={`lf-num grid size-10 shrink-0 place-items-center rounded-xl font-display text-lg font-black ${isComplete ? "bg-ready text-stone-950" : "bg-white/[0.06] text-accent-strong"}`}>
                     {isComplete ? <Check className="size-5" /> : index + 1}

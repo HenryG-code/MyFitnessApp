@@ -1,5 +1,7 @@
 "use client";
 
+import { PhotoHero } from "@/components/ui/photo-hero";
+import { fitnessImages } from "@/src/lib/visuals/fitness-images";
 import { FitnessCard } from "@/components/ui/fitness-card";
 import {
   fetchHabitCompletionsForDate,
@@ -28,7 +30,6 @@ import {
   RotateCcw,
   ShieldCheck,
   Sparkles,
-  TimerReset,
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -274,32 +275,21 @@ export function WarmUpPage({ requestedHabitId }: { requestedHabitId?: string }) 
   }
 
   return (
-    <div className="mx-auto min-w-0 max-w-5xl space-y-3 overflow-x-clip sm:space-y-5">
-      <section className="lf-panel min-w-0 overflow-hidden p-3 sm:p-5">
-        <div className="flex min-w-0 items-start gap-3">
-          <Link
-            href="/habits"
-            aria-label="Back to habits"
-            className="lf-press grid size-10 shrink-0 place-items-center rounded-xl border border-line text-muted"
-          >
-            <ArrowLeft className="size-4" />
-          </Link>
-          <div className="min-w-0 flex-1">
-            <p className="lf-eyebrow">10-minute dynamic warm-up</p>
-            <h1 className="mt-1 font-display text-2xl font-black tracking-tight sm:text-4xl">
-              Move better before you train.
-            </h1>
-            <p className="mt-1.5 max-w-2xl text-xs leading-5 text-muted sm:text-sm sm:leading-6">
-              Start easy, build gradually, and finish with movements that match
-              the session ahead. No equipment needed.
-            </p>
-          </div>
-          <span className="hidden size-14 shrink-0 place-items-center rounded-2xl bg-accent text-white sm:grid">
-            <TimerReset className="size-7" />
-          </span>
-        </div>
+    <div className="assistant-page min-w-0 space-y-3 sm:space-y-5">
+      <PhotoHero src={fitnessImages.studioMobility} className="warm-up-photo">
+        <Link href="/habits" className="photo-hero-back inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-xs font-semibold">
+          <ArrowLeft size={16} aria-hidden="true" /> Habits
+        </Link>
+        <p className="mb-2 text-xs font-semibold tracking-wide text-[#ffd7c9]">10-minute routine</p>
+        <h1 className="font-display text-[2.65rem] font-semibold leading-none tracking-[-.055em] sm:text-[3.55rem]">
+          Warm-up
+        </h1>
+        <p className="mt-2 max-w-sm text-sm leading-5 text-white">
+          Ease into your run or gym session with guided movements. No equipment needed.
+        </p>
+      </PhotoHero>
 
-        <div className="mt-4 grid grid-cols-2 gap-2" aria-label="Choose training type">
+      <div className="grid grid-cols-2 gap-2" role="group" aria-label="Choose training type">
           <button
             type="button"
             onClick={() => changeMode("run")}
@@ -326,8 +316,7 @@ export function WarmUpPage({ requestedHabitId }: { requestedHabitId?: string }) 
             <Dumbbell className="size-4 shrink-0" />
             Before the gym
           </button>
-        </div>
-      </section>
+      </div>
 
       <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)] sm:gap-5">
         <FitnessCard className="min-w-0 border-accent/20 !p-3 sm:!p-5">

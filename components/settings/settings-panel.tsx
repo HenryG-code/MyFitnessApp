@@ -389,7 +389,7 @@ export function SettingsPanel() {
           sectionKey="share"
           icon={Share2}
           iconClassName="bg-accent/15 text-accent-strong"
-          title="Share LogFit"
+          title="Share MyFitnessApp"
           subtitle="Invite a training partner"
           open={openSections.has("share")}
           onToggle={toggleSection}
@@ -402,12 +402,12 @@ export function SettingsPanel() {
           icon={Download}
           iconClassName="bg-ready/15 text-ready"
           title="Install app"
-          subtitle="Add LogFit to your home screen"
+          subtitle="Add MyFitnessApp to your home screen"
           open={openSections.has("install")}
           onToggle={toggleSection}
         >
           <p className="text-xs leading-5 text-muted">
-            Add LogFit to your device for quicker access from your home screen
+            Add MyFitnessApp to your device for quicker access from your home screen
             or desktop.
           </p>
           <div className="mt-2">
@@ -425,7 +425,7 @@ export function SettingsPanel() {
           onToggle={toggleSection}
         >
           <p className="text-xs leading-5 text-muted">
-            Enjoying LogFit? You can support future improvements.
+            Enjoying MyFitnessApp? You can support future improvements.
           </p>
           <div className="mt-3 grid gap-2">
             {supportLinks.yoco ? (

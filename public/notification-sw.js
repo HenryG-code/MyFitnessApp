@@ -10,7 +10,7 @@ self.addEventListener("push", (event) => {
   }
 
   event.waitUntil(
-    self.registration.showNotification(payload.title || "LogFit reminder", {
+    self.registration.showNotification(payload.title || "MyFitnessApp reminder", {
       body: payload.body || "Your next positive step is ready when you are.",
       icon: "/icons/icon-192.png",
       badge: "/icons/icon-192.png",

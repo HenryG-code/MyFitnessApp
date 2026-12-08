@@ -112,7 +112,7 @@ export function FitnessOnboarding() {
               <TrendingUp className="size-5" />
             </span>
             <div className="min-w-0">
-              <p className="font-display text-lg font-black">LogFit</p>
+              <p className="font-display text-lg font-black">MyFitnessApp</p>
               <p className="truncate text-[0.65rem] font-bold text-muted">
                 Your personal training direction
               </p>

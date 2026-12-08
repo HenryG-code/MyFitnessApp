@@ -44,31 +44,31 @@ export function StepperField({
   }
 
   return (
-    <div className="min-w-0 rounded-xl border border-white/[0.07] bg-white/[0.025] p-1.5 sm:p-2">
+    <div className="flex min-w-0 items-center justify-between rounded-xl sm:block border border-line bg-background p-1.5 sm:p-2">
       <p className="text-center text-[0.58rem] font-black uppercase tracking-[0.14em] text-ink-dim sm:text-[0.62rem]">
         {label}
       </p>
-      <div className="mt-1.5 grid grid-cols-[1.8rem_minmax(0,1fr)_1.8rem] items-center gap-0.5 sm:grid-cols-[2rem_minmax(0,1fr)_2rem]">
+      <div className="grid w-36 grid-cols-[44px_minmax(0,1fr)_44px] items-center sm:w-full">
         <button
           type="button"
           aria-label={`Decrease ${label}`}
           onClick={() => adjust(-1)}
-          className="lf-press grid size-7 place-items-center rounded-lg bg-black/15 text-muted transition hover:bg-white/[0.06] hover:text-foreground sm:size-8"
+          className="lf-press grid size-11 place-items-center rounded-lg bg-surface text-muted transition hover:bg-white/[0.06] hover:text-foreground"
         >
           <Minus className="size-3.5" />
         </button>
         <input
-          inputMode="decimal"
+          inputMode={step === 1 ? "numeric" : "decimal"}
           aria-label={label}
           placeholder="—"
-          className="lf-num min-h-10 w-full min-w-0 border-0 bg-transparent px-0.5 text-center text-lg font-black outline-none transition placeholder:text-ink-dim/40 focus:text-accent-strong sm:text-base"
+          className="lf-num min-h-10 w-full min-w-0 border-0 bg-transparent px-0.5 text-center text-lg font-black outline-none transition placeholder:text-muted focus:text-accent-strong sm:text-base"
           {...register(name)}
         />
         <button
           type="button"
           aria-label={`Increase ${label}`}
           onClick={() => adjust(1)}
-          className="lf-press grid size-7 place-items-center rounded-lg bg-black/15 text-muted transition hover:bg-white/[0.06] hover:text-foreground sm:size-8"
+          className="lf-press grid size-11 place-items-center rounded-lg bg-surface text-muted transition hover:bg-white/[0.06] hover:text-foreground"
         >
           <Plus className="size-3.5" />
         </button>
