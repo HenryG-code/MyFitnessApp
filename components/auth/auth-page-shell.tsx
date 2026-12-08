@@ -30,7 +30,7 @@ export function AuthPageShell({
               </span>
               <span>
                 <span className="block font-display text-xl font-black">
-                  My Fitness App
+                  MyFitnessApp
                 </span>
               </span>
             </Link>

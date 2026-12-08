@@ -1,6 +1,6 @@
-# My Fitness App
+# MyFitnessApp
 
-My Fitness App is a personal workout assistant built with Next.js, Supabase, and
+MyFitnessApp is a personal workout assistant built with Next.js, Supabase, and
 Tailwind CSS. It helps you decide what to train next, log sets during the
 session, and see what you did last time. The Expo companion syncs Apple Health
 and Android Health Connect data to the same account.
@@ -101,7 +101,7 @@ stays open. Save the workout before reloading or closing the tab.
 
 ## Architecture Overview
 
-My Fitness App uses the Next.js App Router for public auth routes (`/login`,
+MyFitnessApp uses the Next.js App Router for public auth routes (`/login`,
 `/register`) and protected app routes. Shared UI lives in `components/`, while
 feature-specific query helpers, types, static data, and browser-storage
 utilities live under `src/lib/`.
@@ -175,7 +175,7 @@ source of truth going forward.
 
 ## Flexible Daily Habits
 
-The Habits page supports user-created habits in addition to the default My Fitness App
+The Habits page supports user-created habits in addition to the default MyFitnessApp
 routine. Each user gets default habit definitions on first visit, can add custom
 habits, edit custom habit names/descriptions, hide habits they do not want, and
 track completions per habit per day.
@@ -231,7 +231,7 @@ alter table public.habit_completions enable row level security;
 
 ## User Preferences Sync
 
-My Fitness App stores long-term preferences in the `user_preferences` table so key
+MyFitnessApp stores long-term preferences in the `user_preferences` table so key
 settings can follow the user across devices.
 
 Synced preferences include:
@@ -465,7 +465,7 @@ device for real health-platform data.
 
 ## Deployment
 
-My Fitness App is designed for Vercel Hobby hosting and Supabase Free.
+MyFitnessApp is designed for Vercel Hobby hosting and Supabase Free.
 
 Vercel steps:
 
@@ -490,13 +490,13 @@ Production URLs:
 - `https://fitness.weblytics.co.za/auth/callback`
 - `https://fitness.weblytics.co.za/dashboard`
 
-Payment note: the Settings support card uses external links only. My Fitness App does
+Payment note: the Settings support card uses external links only. MyFitnessApp does
 not load PayPal or Yoco SDKs, process payments internally, collect card details,
 store payment information, or run payment webhooks.
 
 ## PWA Install Support
 
-My Fitness App includes a web app manifest and install metadata so supported browsers
+MyFitnessApp includes a web app manifest and install metadata so supported browsers
 can install it without an app store. In Settings, use the installation card
 for browser-specific instructions. It shows an `Install app` button when
 your browser supports the install prompt.
@@ -512,13 +512,13 @@ your browser supports the install prompt.
 
 ## Notifications
 
-My Fitness App includes opt-in notification preferences in Settings. Users can request
+MyFitnessApp includes opt-in notification preferences in Settings. Users can request
 browser notification permission, choose reminder categories, set a preferred
 time, configure a two-to-fourteen-day training inactivity threshold, disable
 reminders, and send a test notification.
 
 - Preferences are stored on the device and synced to the signed-in account.
-- While My Fitness App is open, a private coordinator checks for inactivity at the
+- While MyFitnessApp is open, a private coordinator checks for inactivity at the
   preferred reminder time and sends at most one comeback message per day.
 - Background delivery uses `public/notification-sw.js`, VAPID web-push keys,
   the `push_subscriptions` table in `supabase/schema.sql`, and the protected

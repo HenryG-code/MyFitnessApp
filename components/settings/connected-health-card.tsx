@@ -152,13 +152,13 @@ export function ConnectedHealthCard() {
             </div>
           ) : (
             <p className="mt-4 rounded-xl border border-line p-3 text-xs font-semibold text-muted">
-              No metrics imported for today yet. Open LogFit Mobile and tap
+              No metrics imported for today yet. Open the MyFitnessApp companion app and tap
               Sync Now.
             </p>
           )}
 
           <p className="mt-3 text-[0.68rem] leading-snug text-ink-dim">
-            Syncing runs from the LogFit mobile app. Manage granted permissions
+            Syncing runs from the MyFitnessApp companion app. Manage granted permissions
             in {platformLabel(connection.platform)} on your phone.
           </p>
 
@@ -189,8 +189,8 @@ export function ConnectedHealthCard() {
           <div>
             <p className="text-sm font-bold">No health platform connected</p>
             <p className="mt-1 text-xs leading-relaxed text-muted">
-              Install LogFit Mobile and connect Apple Health or Health Connect
-              to sync steps, sleep, and more into My Fitness App. The web app
+              Install the MyFitnessApp companion app and connect Apple Health or Health Connect
+              to sync steps, sleep, and more into MyFitnessApp. The web app
               works fully without a connection.
             </p>
           </div>

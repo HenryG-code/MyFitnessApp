@@ -96,7 +96,7 @@ function getPushSetupMessage(result: PushSetupResult) {
   }
 
   if (result === "unsupported") {
-    return "Browser notifications are enabled while My Fitness App is open; this device does not support background push.";
+    return "Browser notifications are enabled while MyFitnessApp is open; this device does not support background push.";
   }
 
   return "Allow notifications before enabling background delivery.";
@@ -165,8 +165,8 @@ export function NotificationPreferencesCard() {
         } catch (pushError) {
           setMessage(
             pushError instanceof Error
-              ? `${pushError.message} Notifications will still work while My Fitness App is open.`
-              : "Background delivery could not be enabled. Notifications will still work while My Fitness App is open."
+              ? `${pushError.message} Notifications will still work while MyFitnessApp is open.`
+              : "Background delivery could not be enabled. Notifications will still work while MyFitnessApp is open."
           );
         }
       } else if (nextPermissionStatus === "denied") {

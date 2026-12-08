@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "LogFit",
+    "name": "MyFitnessApp",
     "slug": "logfit-mobile",
     "version": "0.1.0",
     "scheme": "logfit",
@@ -11,8 +11,8 @@
       "bundleIdentifier": "co.weblytics.logfit",
       "supportsTablet": false,
       "infoPlist": {
-        "NSHealthShareUsageDescription": "LogFit reads steps, sleep, resting heart rate, active energy, distance, and weight that you approve, to power your performance dashboard.",
-        "NSHealthUpdateUsageDescription": "LogFit does not write health data in this version, but the platform requires this description."
+        "NSHealthShareUsageDescription": "MyFitnessApp reads steps, sleep, resting heart rate, active energy, distance, and weight that you approve, to power your performance dashboard.",
+        "NSHealthUpdateUsageDescription": "MyFitnessApp does not write health data in this version, but the platform requires this description."
       },
       "entitlements": {
         "com.apple.developer.healthkit": true,
@@ -36,7 +36,7 @@
       [
         "@kingstinct/react-native-healthkit",
         {
-          "NSHealthShareUsageDescription": "LogFit reads steps, sleep, resting heart rate, active energy, distance, and weight that you approve, to power your performance dashboard.",
+          "NSHealthShareUsageDescription": "MyFitnessApp reads steps, sleep, resting heart rate, active energy, distance, and weight that you approve, to power your performance dashboard.",
           "background": false
         }
       ],

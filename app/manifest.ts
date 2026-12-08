@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "My Fitness App",
-    short_name: "My Fitness App",
+    name: "MyFitnessApp",
+    short_name: "MyFitnessApp",
     description:
       "Plan your next workout, log sets and see your progress.",
     start_url: "/dashboard",

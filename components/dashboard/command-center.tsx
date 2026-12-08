@@ -148,9 +148,11 @@ export function CommandCenter() {
     <div className="mx-auto min-w-0 max-w-4xl space-y-3 overflow-x-clip sm:space-y-4">
       <h2 className="font-display text-2xl font-bold">Recovery & consistency</h2>
       <p className="text-sm text-muted">{getWeeklyCoachMessage(new Date(), data.profile?.full_name?.split(" ")[0] ?? "")}</p>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <ReadinessPanel readiness={readiness} health={health} />
-        <MetricStrip health={health} streak={streak} load={load} weight={weight} weightTrend={weightTrend} todayHabits={data.todayHabits} />
+      <div className="recovery-summary">
+        <div className="recovery-layout grid gap-3">
+          <ReadinessPanel readiness={readiness} health={health} />
+          <MetricStrip health={health} streak={streak} load={load} weight={weight} weightTrend={weightTrend} todayHabits={data.todayHabits} />
+        </div>
       </div>
       <AchievementShelf achievements={achievements} />
 

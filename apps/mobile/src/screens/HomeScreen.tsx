@@ -143,7 +143,7 @@ export function HomeScreen({ email }: { email: string | null }) {
             <Text style={styles.brandMarkText}>LF</Text>
           </View>
           <View>
-            <Text style={styles.brandName}>LogFit</Text>
+            <Text style={styles.brandName}>MyFitnessApp</Text>
             {email ? <Text style={styles.brandTag}>{email}</Text> : null}
           </View>
         </View>
@@ -159,7 +159,7 @@ export function HomeScreen({ email }: { email: string | null }) {
             <Text style={styles.cardEyebrow}>CONNECTED HEALTH</Text>
             <Text style={styles.cardTitle}>Not available here</Text>
             <Text style={styles.cardBody}>
-              {platformName} is not available on this device. LogFit still
+              {platformName} is not available on this device. MyFitnessApp still
               works fully with manual logging.
             </Text>
           </>
@@ -168,7 +168,7 @@ export function HomeScreen({ email }: { email: string | null }) {
             <Text style={styles.cardEyebrow}>CONNECTED HEALTH</Text>
             <Text style={styles.cardTitle}>Install Health Connect</Text>
             <Text style={styles.cardBody}>
-              Health Connect needs to be installed or updated before LogFit can
+              Health Connect needs to be installed or updated before MyFitnessApp can
               read your activity data.
             </Text>
             <Pressable
@@ -188,7 +188,7 @@ export function HomeScreen({ email }: { email: string | null }) {
             <Text style={styles.cardTitle}>Connect your health data</Text>
             <Text style={styles.cardBody}>
               Turn daily activity into a clearer picture of your performance.
-              You choose exactly what LogFit can read — and it stays optional.
+              You choose exactly what MyFitnessApp can read — and it stays optional.
             </Text>
 
             <Pressable
@@ -196,7 +196,7 @@ export function HomeScreen({ email }: { email: string | null }) {
               accessibilityRole="button"
             >
               <Text style={styles.detailToggle}>
-                {showDetails ? "Hide details" : "What will LogFit access?"}
+                {showDetails ? "Hide details" : "What will MyFitnessApp access?"}
               </Text>
             </Pressable>
 
@@ -268,7 +268,7 @@ export function HomeScreen({ email }: { email: string | null }) {
         <Text style={styles.cardTitle}>Open your Command Centre</Text>
         <Text style={styles.cardBody}>
           Readiness, today's mission, and your synced metrics live in the
-          LogFit dashboard.
+          MyFitnessApp dashboard.
         </Text>
       </Pressable>
 
@@ -296,7 +296,7 @@ export function HomeScreen({ email }: { email: string | null }) {
 
       <Text style={styles.privacy}>
         Health data is read only with your permission, stored in your private
-        LogFit account, and never shared or used for analytics. Guidance is
+        MyFitnessApp account, and never shared or used for analytics. Guidance is
         fitness context, not medical advice.
       </Text>
     </ScrollView>

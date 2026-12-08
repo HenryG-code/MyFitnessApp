@@ -33,7 +33,7 @@ function Navigation({ pathname, mobile = false }: { pathname: string; mobile?: b
 }
 
 function getInitials(name: string, email?: string) {
-  const source = name.trim() || email?.trim() || "My Fitness App User";
+  const source = name.trim() || email?.trim() || "MyFitnessApp User";
   const words = source.split(/\s+/).filter(Boolean);
 
   if (words.length >= 2) {
@@ -129,7 +129,7 @@ export function AppShell({
           </span>
           <span>
             <span className="block font-display text-lg font-black tracking-tight">
-              My Fitness App
+              MyFitnessApp
             </span>
           </span>
         </Link>
@@ -165,7 +165,7 @@ export function AppShell({
               <Activity className="size-[1.05rem]" />
             </span>
             <span className="font-display text-base font-black tracking-tight">
-              My Fitness App
+              MyFitnessApp
             </span>
           </Link>
         </header>

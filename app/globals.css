@@ -629,3 +629,8 @@ a[href]:active {
 .training-calendar .calendar-cell { margin-inline: auto; width: min(80%, 1.8rem); }
 .calendar-cell.trained { background: var(--accent); }
 .calendar-cell.future { border: 1px dashed var(--line); background: transparent; }
+
+.recovery-summary { container-type: inline-size; }
+@container (min-width: 41rem) {
+  .recovery-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
