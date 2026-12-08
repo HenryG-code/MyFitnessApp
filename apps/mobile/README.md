@@ -1,23 +1,23 @@
-# LogFit Mobile — Native Health Bridge
+# MyFitnessApp Mobile — Native Health Bridge
 
 Expo/React Native companion app that connects **Apple Health (iOS)** or
-**Android Health Connect** to the existing LogFit Supabase backend.
+**Android Health Connect** to the existing MyFitnessApp Supabase backend.
 
 ```
 Wearable / Fitness device
   ↓
 Apple Health / Health Connect
   ↓
-LogFit Mobile (this app)   ← auth: same LogFit Supabase accounts
+MyFitnessApp Mobile (this app)   ← auth: same MyFitnessApp Supabase accounts
   ↓
 Supabase (health_daily_metrics, health_connections — RLS protected)
   ↓
-LogFit Web (Command Centre, readiness, Weekly Report)
+MyFitnessApp Web (Progress, readiness, weekly report)
 ```
 
 ## What it does (v1)
 
-- Sign in with your existing LogFit account (same Supabase project).
+- Sign in with your existing MyFitnessApp account (same Supabase project).
 - Connect the platform health layer with least-privilege read permissions:
   steps, sleep, resting HR, active energy, distance, weight, exercise minutes.
 - Sync a rolling 14-day window of **daily aggregates** (no raw sample dumps).
@@ -26,7 +26,7 @@ LogFit Web (Command Centre, readiness, Weekly Report)
 - Sync on app foreground + manual **Sync Now**. No fake background sync;
   platform-honest background delivery is future work.
 - Quick links to Recipes, Grocery List, and Meal Planner (opens the
-  mobile-optimised LogFit web app).
+  mobile-optimised MyFitnessApp web app).
 
 ## Prerequisites
 
@@ -71,7 +71,7 @@ Notes:
 
 ## Privacy
 
-- Explicit opt-in; the app and LogFit web work fully without a connection.
+- Explicit opt-in; the app and MyFitnessApp web work fully without a connection.
 - Only daily aggregates are stored; provenance kept in `source_name`.
 - No health data in analytics or logs. Disconnect and data deletion are
-  available in LogFit web → Settings → Connected Health.
+  available in MyFitnessApp web → Settings → Connected Health.

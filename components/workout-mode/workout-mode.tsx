@@ -199,7 +199,7 @@ export function WorkoutMode() {
         title: session.title,
         workout_date: getDateInputValue(),
         duration_minutes: Math.max(1, Math.round(elapsed / 60)),
-        notes: `My Fitness App Workout Mode — ${goal} plan.`,
+        notes: `MyFitnessApp Workout Mode — ${goal} plan.`,
         exercises: performed.map((exercise) => {
           const representativeSet = selectRepresentativeLoggedSet(
             exercise.logged

@@ -36,8 +36,8 @@ export function MetricStrip({
   todayHabits: HabitDaySummary;
 }) {
   return (
-    <>
-      <section className="lf-rise lf-rise-2 grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-4">
+    <div className="space-y-2">
+      <section className="lf-rise lf-rise-2 grid min-w-0 grid-cols-2 gap-2">
         {health.today?.steps != null ? (
           <div className="lf-inset min-w-0 p-2.5 sm:p-3">
             <p className="lf-eyebrow !text-[0.56rem] sm:!text-[0.62rem]">Steps</p>
@@ -88,7 +88,7 @@ export function MetricStrip({
         ) : (
           <div className="lf-inset min-w-0 p-2.5 sm:p-3">
             <p className="lf-eyebrow !text-[0.56rem] sm:!text-[0.62rem]">Load</p>
-            <p className="mt-1 break-words font-display text-base font-black leading-tight sm:text-xl">
+            <p className="mt-1 font-display text-base font-black leading-tight sm:text-xl">
               {load.label}
             </p>
             <p className="lf-num mt-0.5 text-[0.65rem] font-bold text-muted">
@@ -133,6 +133,6 @@ export function MetricStrip({
           Synced from {platformLabel(health.connection.platform)}
         </p>
       ) : null}
-    </>
+    </div>
   );
 }

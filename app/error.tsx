@@ -18,7 +18,7 @@ export default function ErrorBoundary({
       <div className="lf-panel max-w-md p-6 text-center">
         <p className="lf-eyebrow text-accent">Something went wrong</p>
         <p className="mt-3 text-sm font-medium text-muted">
-          My Fitness App hit an unexpected error. Your data is safe — try again, and
+          MyFitnessApp hit an unexpected error. Your data is safe — try again, and
           reload the page if it keeps happening.
         </p>
         <button

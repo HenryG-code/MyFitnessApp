@@ -17,7 +17,7 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: "My Fitness App",
+  title: "MyFitnessApp",
   description:
     "Your personal workout assistant. Plan your next session, log sets and see your progress.",
   manifest: "/manifest.webmanifest",
@@ -32,10 +32,10 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "My Fitness App",
+    title: "MyFitnessApp",
   },
   openGraph: {
-    title: "My Fitness App",
+    title: "MyFitnessApp",
     description:
       "Plan your next workout, log sets and see your progress.",
     type: "website",

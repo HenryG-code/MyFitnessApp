@@ -63,7 +63,7 @@ export async function showBrowserNotification(
 }
 
 export async function sendTestNotification() {
-  return showBrowserNotification("My Fitness App reminder", {
+  return showBrowserNotification("MyFitnessApp reminder", {
     body: "Your next session is one small decision away.",
     icon: "/icons/icon-192.png",
     badge: "/icons/icon-192.png",

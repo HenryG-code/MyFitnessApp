@@ -12,7 +12,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 
 const shareText =
-  "I use My Fitness App to plan workouts, track progress, and stay consistent. Try it with me:";
+  "I use MyFitnessApp to plan workouts, track progress, and stay consistent. Try it with me:";
 
 export function ShareAppCard() {
   const [shareUrl, setShareUrl] = useState("");
@@ -49,7 +49,7 @@ export function ShareAppCard() {
       },
       {
         label: "Email",
-        href: `mailto:?subject=${encodeURIComponent("Train with me on My Fitness App")}&body=${combined}`,
+        href: `mailto:?subject=${encodeURIComponent("Train with me on MyFitnessApp")}&body=${combined}`,
         icon: Mail,
       },
     ];
@@ -67,11 +67,11 @@ export function ShareAppCard() {
 
     try {
       await navigator.share({
-        title: "My Fitness App",
+        title: "MyFitnessApp",
         text: shareText,
         url: shareUrl,
       });
-      setMessage("Thanks for sharing My Fitness App.");
+      setMessage("Thanks for sharing MyFitnessApp.");
     } catch (shareError) {
       if (shareError instanceof DOMException && shareError.name === "AbortError") {
         return;
@@ -105,7 +105,7 @@ export function ShareAppCard() {
             Invite friends
           </p>
           <h2 className="mt-1 font-display text-xl font-black sm:text-2xl">
-            Share My Fitness App
+            Share MyFitnessApp
           </h2>
           <p className="mt-1.5 text-xs leading-5 text-muted sm:text-sm sm:leading-6">
             Send a simple invite through your phone&apos;s share sheet or choose

@@ -49,14 +49,14 @@ export function AuthScreen() {
           <Text style={styles.brandMarkText}>LF</Text>
         </View>
         <View>
-          <Text style={styles.brandName}>LogFit</Text>
+          <Text style={styles.brandName}>MyFitnessApp</Text>
           <Text style={styles.brandTag}>PERFORMANCE OS</Text>
         </View>
       </View>
 
       <Text style={styles.title}>Sign in</Text>
       <Text style={styles.subtitle}>
-        Use your existing LogFit account. The mobile app syncs health data into
+        Use your existing MyFitnessApp account. The mobile app syncs health data into
         the same dashboard.
       </Text>
 
@@ -97,7 +97,7 @@ export function AuthScreen() {
       </Pressable>
 
       <Text style={styles.footnote}>
-        No account yet? Register on the LogFit web app first.
+        No account yet? Register on the MyFitnessApp web app first.
       </Text>
     </KeyboardAvoidingView>
   );
