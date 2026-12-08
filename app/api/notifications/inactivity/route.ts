@@ -9,7 +9,7 @@ import type { Database, PushSubscription } from "@/src/lib/supabase/database.typ
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
-import webpush from "web-push";
+import { sendNotification, setVapidDetails } from "web-push";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -63,7 +63,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  webpush.setVapidDetails(
+  setVapidDetails(
     environment.contact,
     environment.publicKey,
     environment.privateKey
@@ -160,7 +160,7 @@ export async function GET(request: NextRequest) {
     );
 
     try {
-      await webpush.sendNotification(
+      await sendNotification(
         {
           endpoint: subscription.endpoint,
           keys: { p256dh: subscription.p256dh, auth: subscription.auth },
