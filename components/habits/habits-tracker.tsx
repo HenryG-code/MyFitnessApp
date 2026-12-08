@@ -318,8 +318,8 @@ export function HabitsTracker() {
           eyebrow="Habits"
           title="Build your daily routine"
           description="Tap a habit when it is done, add your own routines, and keep the list personal."
-          imageSrc={fitnessImages.treadmillRunner}
-          imageAlt="Runner training on a treadmill"
+          imageSrc={fitnessImages.studioMobility}
+          imageAlt="Group stretching in a gym"
           variant="amber"
         >
           <button

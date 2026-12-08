@@ -18,7 +18,7 @@ export default {
         "accent-strong": "var(--accent-strong)",
         sun: "var(--sun)",
         energy: "var(--energy)",
-        "soft-yellow": "#fed7aa",
+        "soft-yellow": "var(--accent-strong)",
         surface: "var(--surface)",
         success: "var(--success)",
         danger: "var(--danger)",

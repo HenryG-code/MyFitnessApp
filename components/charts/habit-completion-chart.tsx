@@ -47,18 +47,18 @@ export function HabitCompletionChart({
     >
       <ResponsiveContainer width="100%" height="100%" minWidth={0}>
         <BarChart data={data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
-          <CartesianGrid stroke="#2a2a33" strokeDasharray="4 6" vertical={false} />
+          <CartesianGrid stroke="var(--line)" strokeDasharray="4 6" vertical={false} />
           <XAxis
             dataKey="dayLabel"
             axisLine={false}
             tickLine={false}
-            tick={{ fill: "#a8a29e", fontSize: 12, fontWeight: 700 }}
+            tick={{ fill: "var(--muted)", fontSize: 12, fontWeight: 700 }}
           />
           <YAxis
             axisLine={false}
             domain={[0, 100]}
             tickLine={false}
-            tick={{ fill: "#a8a29e", fontSize: 12, fontWeight: 700 }}
+            tick={{ fill: "var(--muted)", fontSize: 12, fontWeight: 700 }}
             unit="%"
           />
           <Tooltip
@@ -73,7 +73,7 @@ export function HabitCompletionChart({
               }
 
               return (
-                <div className="rounded-[1.1rem] border border-line bg-stone-950 px-4 py-3 text-sm shadow-2xl shadow-black/40">
+                <div className="rounded-[1.1rem] border border-line bg-card px-4 py-3 text-sm shadow-lg">
                   <p className="font-black text-white">
                     {point.displayDate}: {point.percentage}% complete
                   </p>
@@ -86,16 +86,16 @@ export function HabitCompletionChart({
               );
             }}
             contentStyle={{
-              background: "#18181f",
-              color: "#f8fafc",
-              border: "1px solid #2a2a33",
+              background: "var(--card)",
+              color: "var(--foreground)",
+              border: "1px solid var(--line)",
               borderRadius: "18px",
-              boxShadow: "0 18px 50px rgba(0,0,0,0.35)",
+              boxShadow: "0 18px 50px rgba(43,27,22,.12)",
             }}
           />
           <Bar
             dataKey="percentage"
-            fill="#dc2626"
+            fill="var(--accent)"
             name="Completion"
             radius={[10, 10, 0, 0]}
             unit="%"

@@ -190,7 +190,7 @@ export function ConnectedHealthCard() {
             <p className="text-sm font-bold">No health platform connected</p>
             <p className="mt-1 text-xs leading-relaxed text-muted">
               Install LogFit Mobile and connect Apple Health or Health Connect
-              to sync steps, sleep, and more into your Command Centre. LogFit
+              to sync steps, sleep, and more into My Fitness App. The web app
               works fully without a connection.
             </p>
           </div>

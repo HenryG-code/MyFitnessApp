@@ -207,7 +207,7 @@ export function RegisterForm() {
       }
 
       if (data.session) {
-        router.replace("/onboarding");
+        router.replace("/dashboard");
         router.refresh();
         return;
       }

@@ -18,8 +18,8 @@ export function CurrentPlanHero({
       eyebrow="Your current suggested plan"
       title={plan.title}
       description={`${plan.goal} · ${plan.level} · ${plan.days.length} training days per week. This remains your default until you change it below.`}
-      imageSrc={fitnessImages.cardioRunner}
-      imageAlt="Athlete preparing for a training session"
+      imageSrc={fitnessImages.trackTraining}
+      imageAlt="Runner on a red athletics track"
       variant="amber"
     >
       <div className="mt-4 min-w-0 rounded-xl border border-white/10 bg-black/35 p-3 backdrop-blur sm:mt-6 sm:max-w-2xl sm:rounded-2xl sm:p-4">

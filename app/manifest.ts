@@ -2,16 +2,16 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "LogFit — Personal Performance OS",
-    short_name: "LogFit",
+    name: "My Fitness App",
+    short_name: "My Fitness App",
     description:
-      "Personal performance OS for training, body progress, recovery, and consistency.",
+      "Plan your next workout, log sets and see your progress.",
     start_url: "/dashboard",
     scope: "/",
     display: "standalone",
     orientation: "portrait-primary",
-    background_color: "#0a0a0b",
-    theme_color: "#0a0a0b",
+    background_color: "#f1efed",
+    theme_color: "#f1efed",
     categories: ["health", "fitness", "productivity"],
     icons: [
       {

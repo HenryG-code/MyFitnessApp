@@ -1,10 +1,10 @@
 "use client";
 
+import { getWeeklyCoachMessage } from "@/src/lib/dashboard/motivation";
 import { CommandSkeleton } from "@/components/dashboard/command-skeleton";
 import { CommandTabs } from "@/components/dashboard/command-tabs";
 import { AchievementShelf } from "@/components/dashboard/achievement-shelf";
 import { MetricStrip, type WeightTrend } from "@/components/dashboard/metric-strip";
-import { MissionPanel } from "@/components/dashboard/mission-panel";
 import { ReadinessPanel } from "@/components/dashboard/readiness-panel";
 import {
   buildWeeklyConsistencyData,
@@ -28,16 +28,7 @@ import {
   classifyWeeklyLoad,
 } from "@/src/lib/performance/readiness";
 import { buildAchievements } from "@/src/lib/performance/achievements";
-import { getWeeklyCoachMessage } from "@/src/lib/dashboard/motivation";
-import { Flame, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-
-function greetingForNow(name: string | null) {
-  const hour = new Date().getHours();
-  const part = hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
-
-  return `Good ${part}${name ? `, ${name}` : ""}`;
-}
 
 export function CommandCenter() {
   const [data, setData] = useState<DashboardData | null>(null);
@@ -132,22 +123,12 @@ export function CommandCenter() {
   }
 
   const { readiness, load, streak, weight } = derived;
-  const firstName =
-    data.profile?.full_name?.split(/\s+/)[0] ??
-    data.profile?.email?.split("@")[0] ??
-    null;
-  const today = new Intl.DateTimeFormat("en", {
-    weekday: "long",
-    month: "short",
-    day: "numeric",
-  }).format(new Date());
   const weightTrend: WeightTrend =
     weight.totalChange === null || Math.abs(weight.totalChange) < 0.05
       ? "flat"
       : weight.totalChange > 0
         ? "up"
         : "down";
-  const weeklyCoachMessage = getWeeklyCoachMessage(new Date(), firstName ?? "");
   const perfectHabitDays = data.recentHabits.filter(
     (day) => day.total > 0 && day.completed === day.total
   ).length;
@@ -165,41 +146,12 @@ export function CommandCenter() {
 
   return (
     <div className="mx-auto min-w-0 max-w-4xl space-y-3 overflow-x-clip sm:space-y-4">
-      <header className="lf-rise flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="min-w-0">
-          <p className="lf-eyebrow">{today}</p>
-          <h1 className="mt-1 font-display text-[1.55rem] font-black leading-tight tracking-tight sm:text-3xl">
-            {greetingForNow(firstName)}
-          </h1>
-          <p className="mt-2 flex max-w-xl items-start gap-2 text-xs leading-5 text-muted sm:text-sm sm:leading-6">
-            <Sparkles className="mt-0.5 size-3.5 shrink-0 text-sun" />
-            <span>{weeklyCoachMessage}</span>
-          </p>
-        </div>
-        {streak > 0 ? (
-          <span className="flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-1.5 text-xs font-bold text-accent-strong">
-            <Flame className="size-3.5" />
-            <span className="lf-num">{streak}-day streak</span>
-          </span>
-        ) : null}
-      </header>
-
-      <div className="grid gap-3 sm:gap-4 lg:grid-cols-2 lg:items-stretch">
-        <div className="space-y-3 sm:space-y-4">
-          <ReadinessPanel readiness={readiness} health={health} />
-          <MetricStrip
-            health={health}
-            streak={streak}
-            load={load}
-            weight={weight}
-            weightTrend={weightTrend}
-            todayHabits={data.todayHabits}
-          />
-        </div>
-
-        <MissionPanel mission={data.todayMission} />
+      <h2 className="font-display text-2xl font-bold">Recovery & consistency</h2>
+      <p className="text-sm text-muted">{getWeeklyCoachMessage(new Date(), data.profile?.full_name?.split(" ")[0] ?? "")}</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <ReadinessPanel readiness={readiness} health={health} />
+        <MetricStrip health={health} streak={streak} load={load} weight={weight} weightTrend={weightTrend} todayHabits={data.todayHabits} />
       </div>
-
       <AchievementShelf achievements={achievements} />
 
       <CommandTabs

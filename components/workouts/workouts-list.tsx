@@ -1,28 +1,22 @@
 "use client";
 
-import {
-  FitnessCard,
-  MetricCard,
-  SectionHeader,
-} from "@/components/ui/fitness-card";
-import { HeroPanel } from "@/components/ui/hero-panel";
+import { FitnessCard } from "@/components/ui/fitness-card";
+import { DestinationGroup } from "@/components/ui/destination-group";
+import { useActiveWorkout } from "@/components/workout-mode/active-workout-context";
+import { fetchTodaySession } from "@/src/lib/performance/today";
+import { buildLiveWorkoutHref } from "@/src/lib/performance/today-action";
 import { RestTimer } from "@/components/workouts/rest-timer";
 import {
   deleteWorkout,
   fetchWorkouts,
   type WorkoutListItem,
 } from "@/src/lib/workouts/queries";
-import { fitnessImages } from "@/src/lib/visuals/fitness-images";
 import {
   CalendarDays,
   ChevronDown,
   Clock,
   Dumbbell,
-  Flame,
-  Footprints,
   History,
-  Plus,
-  Target,
   Trash2,
 } from "lucide-react";
 import Link from "next/link";
@@ -36,39 +30,13 @@ function formatDate(value: string) {
   }).format(new Date(`${value}T00:00:00`));
 }
 
-function getStartOfWeek() {
-  const now = new Date();
-  const start = new Date(now);
-  start.setHours(0, 0, 0, 0);
-  start.setDate(now.getDate() - now.getDay());
-  return start;
-}
-
-function getStats(workouts: WorkoutListItem[]) {
-  const weekStart = getStartOfWeek();
-  const workoutsThisWeek = workouts.filter(
-    (workout) => new Date(`${workout.workout_date}T00:00:00`) >= weekStart
-  ).length;
-  const totalMinutes = workouts.reduce(
-    (sum, workout) => sum + (workout.duration_minutes ?? 0),
-    0
-  );
-
-  return {
-    workoutsThisWeek,
-    totalWorkouts: workouts.length,
-    latestWorkout: workouts[0],
-    totalMinutes,
-  };
-}
-
 export function WorkoutsList() {
   const [workouts, setWorkouts] = useState<WorkoutListItem[]>([]);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const [isHistoryOpen, setIsHistoryOpen] = useState(true);
 
   async function refreshWorkouts() {
     setError("");
@@ -116,7 +84,17 @@ export function WorkoutsList() {
     };
   }, []);
 
-  const stats = getStats(workouts);
+  const { activeSummary } = useActiveWorkout();
+  const [plannedHref, setPlannedHref] = useState("/workouts/live");
+  useEffect(() => {
+    let mounted = true;
+    fetchTodaySession().then(({ mission, level }) => {
+      if (mounted && mission) setPlannedHref(buildLiveWorkoutHref(mission.goal, mission.sessionIndex, level));
+    }).catch(() => {});
+    return () => { mounted = false; };
+  }, []);
+  const guidedHref = activeSummary ? buildLiveWorkoutHref(activeSummary.goal, activeSummary.sessionIndex, activeSummary.level) : plannedHref;
+
 
   async function handleDelete(workout: WorkoutListItem) {
     const confirmed = window.confirm(`Delete "${workout.title}"?`);
@@ -145,109 +123,16 @@ export function WorkoutsList() {
   }
 
   return (
-    <div className="space-y-3 sm:space-y-5">
-      <section className="lf-panel p-3 sm:hidden">
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="lf-eyebrow">Workout log</p>
-            <h1 className="mt-1 font-display text-2xl font-black tracking-tight">
-              Train
-            </h1>
-            <p className="mt-1 text-xs leading-5 text-muted">
-              Time your rest, review sessions, and log today&apos;s work.
-            </p>
-          </div>
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-white shadow-[0_8px_24px_rgba(240,71,46,0.3)]">
-            <Dumbbell className="size-5" />
-          </span>
-        </div>
-        <div className="mt-3 grid min-w-0 grid-cols-2 gap-2">
-          <Link
-            href="/running-plan"
-            className="lf-press inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-xl border border-accent/25 bg-accent/10 px-3 text-xs font-black text-accent-strong"
-          >
-            <Footprints className="size-4 shrink-0" />
-            <span>Running coach</span>
-          </Link>
-          <Link
-            href="/training-plan"
-            className="lf-press inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-xl border border-line bg-white/[0.04] px-3 text-xs font-black"
-          >
-            <Target className="size-4 shrink-0" />
-            <span>Training plan</span>
-          </Link>
-          <Link
-            href="/workouts/new"
-            className="lf-press col-span-2 inline-flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-xl bg-accent px-4 text-sm font-black text-white"
-          >
-            <Plus className="size-4 shrink-0" />
-            <span>Log workout</span>
-          </Link>
-        </div>
-      </section>
-
-      <div className="hidden sm:block">
-        <HeroPanel
-          eyebrow="Workout log"
-          title="Keep your training visible."
-          description="Track your sessions, exercises, notes, and progress over time."
-          imageSrc={fitnessImages.strengthTraining}
-          imageAlt="Strength training session"
-          variant="performance"
-        >
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href="/running-plan"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-accent/25 bg-accent/10 px-5 py-3 text-sm font-black text-accent-strong transition hover:-translate-y-0.5"
-            >
-              <Footprints className="size-4" />
-              Running coach
-            </Link>
-            <Link
-              href="/training-plan"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-stone-950 px-5 py-3 text-sm font-black text-white shadow-lg shadow-stone-900/10 transition hover:bg-accent"
-            >
-              <Target className="size-4" />
-              Training plan
-            </Link>
-            <Link
-              href="/workouts/new"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-accent px-5 py-3 text-sm font-black text-stone-950 shadow-lg shadow-accent/20"
-            >
-              <Plus className="size-4" />
-              Log workout
-            </Link>
-          </div>
-        </HeroPanel>
+    <div className="assistant-page space-y-5">
+      <h1 className="assistant-title">Train</h1>
+      <div className="grid items-start gap-4 sm:grid-cols-2">
+        <DestinationGroup title="Log a session" links={[[activeSummary ? "Resume workout" : "Guided Workout Mode", guidedHref], ["Quick log", "/workouts/new"]]} />
+        <DestinationGroup title="Plans & preparation" links={[[ "Training plans & templates", "/training-plan" ], [ "Running coach", "/running-plan" ], [ "Warm-up routines", "/warm-up" ]]} />
       </div>
-
-      <section className="grid gap-3 sm:gap-4 xl:grid-cols-[1.1fr_0.9fr]">
+      <details className="border-y border-line">
+        <summary className="cursor-pointer py-4 font-bold">Rest timer</summary>
         <RestTimer />
-        <FitnessCard className="hidden border-accent/25 bg-gradient-to-br from-white/[0.04] via-card to-sun/10 sm:block">
-          <SectionHeader eyebrow="Gym assistant" title="Ready when you train" />
-          <p className="text-sm leading-6 text-muted">
-            Keep this page open during your session. Time your rests, check your
-            recent training, then log the workout when you are done.
-          </p>
-          <div className="mt-5 grid gap-2 sm:grid-cols-2">
-            <Link
-              href="/workouts/new"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-accent px-4 py-3 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-accent-strong"
-            >
-              <Plus className="size-4" />
-              Log workout
-            </Link>
-            <Link
-              href="/training-plan"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-line bg-white/65 px-4 py-3 text-sm font-black transition hover:-translate-y-0.5 hover:border-accent"
-            >
-              <Target className="size-4" />
-              View plan
-            </Link>
-          </div>
-        </FitnessCard>
-      </section>
-
+      </details>
       {notice ? (
         <p className="rounded-[1.5rem] border border-accent/25 bg-accent/10 p-4 text-sm font-black text-soft-yellow">
           {notice}
@@ -260,70 +145,12 @@ export function WorkoutsList() {
         </p>
       ) : null}
 
-      <section className="grid grid-cols-2 gap-2 sm:hidden" aria-label="Training summary">
-        <div className="lf-inset p-3">
-          <div className="flex items-center justify-between gap-2">
-            <p className="lf-eyebrow !text-[0.58rem]">This week</p>
-            <Flame className="size-4 text-accent-strong" />
-          </div>
-          <p className="lf-num mt-2 font-display text-2xl font-black">
-            {stats.workoutsThisWeek}
-          </p>
-          <p className="text-[0.68rem] text-muted">workouts</p>
-        </div>
-        <div className="lf-inset p-3">
-          <div className="flex items-center justify-between gap-2">
-            <p className="lf-eyebrow !text-[0.58rem]">Total time</p>
-            <Clock className="size-4 text-sun" />
-          </div>
-          <p className="lf-num mt-2 font-display text-2xl font-black">
-            {stats.totalMinutes}
-          </p>
-          <p className="text-[0.68rem] text-muted">minutes logged</p>
-        </div>
-      </section>
-
-      <section className="hidden gap-4 sm:grid sm:grid-cols-2 xl:grid-cols-4">
-        <MetricCard
-          label="Workouts this week"
-          value={`${stats.workoutsThisWeek}`}
-          detail="Workouts since Sunday."
-          icon={<Flame className="size-5" />}
-          tone="yellow"
-        />
-        <MetricCard
-          label="Total workouts"
-          value={`${stats.totalWorkouts}`}
-          detail="All logged sessions."
-          icon={<Dumbbell className="size-5" />}
-          tone="amber"
-        />
-        <MetricCard
-          label="Latest workout"
-          value={stats.latestWorkout?.title ?? "--"}
-          detail={
-            stats.latestWorkout
-              ? formatDate(stats.latestWorkout.workout_date)
-              : "No workouts yet."
-          }
-          icon={<CalendarDays className="size-5" />}
-          tone="ink"
-        />
-        <MetricCard
-          label="Training minutes"
-          value={`${stats.totalMinutes}`}
-          detail="Total logged duration."
-          icon={<Clock className="size-5" />}
-          tone="yellow"
-        />
-      </section>
-
       {isLoading ? (
         <FitnessCard>
           <p className="text-sm font-black text-muted">Loading workouts...</p>
         </FitnessCard>
       ) : workouts.length ? (
-        <section aria-label="Logged workouts">
+        <section id="history" aria-label="Logged workouts">
           <button
             type="button"
             onClick={() => setIsHistoryOpen((current) => !current)}
@@ -344,7 +171,7 @@ export function WorkoutsList() {
                 </span>
               </span>
               <span className="mt-0.5 block truncate text-xs text-muted">
-                Latest: {stats.latestWorkout?.title} · {formatDate(stats.latestWorkout.workout_date)}
+                Latest: {workouts[0]?.title} · {formatDate(workouts[0].workout_date)}
               </span>
             </span>
             <ChevronDown
@@ -445,21 +272,7 @@ export function WorkoutsList() {
             <p className="mt-2 text-sm leading-6 text-muted">
               Start with a quick workout or choose a suggested training plan.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <Link
-                href="/workouts/new"
-                className="inline-flex items-center gap-2 rounded-2xl bg-accent px-5 py-3 text-sm font-black text-stone-950"
-              >
-                <Plus className="size-4" />
-                Log workout
-              </Link>
-              <Link
-                href="/training-plan"
-                className="inline-flex items-center gap-2 rounded-2xl border border-line bg-white/65 px-5 py-3 text-sm font-black transition hover:border-accent"
-              >
-                Training plan
-              </Link>
-            </div>
+
           </div>
         </FitnessCard>
       )}

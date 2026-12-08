@@ -24,6 +24,14 @@ export function isTrainingLevel(value: unknown): value is TrainingLevel {
   );
 }
 
+export function hasSavedTrainingGoalInStorage() {
+  if (typeof window === "undefined") {
+    return false;
+  }
+
+  return isTrainingGoal(window.localStorage.getItem(trainingGoalStorageKey));
+}
+
 export function loadTrainingGoalFromStorage() {
   if (typeof window === "undefined") {
     return defaultTrainingGoal;

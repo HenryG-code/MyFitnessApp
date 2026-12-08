@@ -3,6 +3,7 @@ import { loadTrainingGoalFromStorage } from "@/src/lib/training-plans/storage";
 import {
   defaultTrainingGoal,
   type TrainingGoal,
+  type TrainingLevel,
   type TrainingSession,
 } from "@/src/lib/training-plans/types";
 import type { Workout } from "@/src/lib/supabase/database.types";
@@ -22,12 +23,13 @@ export type TodayMission = {
  */
 export function buildTodayMission(input: {
   selectedGoal: TrainingGoal | null;
-  workoutsThisWeek: Workout[];
+  level?: TrainingLevel;
+  workoutsThisWeek: Pick<Workout, "workout_date">[];
   todayDate: string;
 }): TodayMission {
   const goal =
     input.selectedGoal ?? loadTrainingGoalFromStorage() ?? defaultTrainingGoal;
-  const plan = getTrainingPlanByGoal(goal);
+  const plan = getTrainingPlanByGoal(goal, input.level);
   const completed = input.workoutsThisWeek.length;
   const sessionIndex = Math.min(completed, plan.days.length - 1);
 

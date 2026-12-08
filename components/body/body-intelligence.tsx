@@ -584,7 +584,7 @@ export function BodyIntelligencePage() {
                     No mapped training yet
                   </p>
                   <p className="mx-auto mt-1 max-w-xs text-sm text-muted">
-                    Log workouts with named exercises and LogFit will map them
+                    Log workouts with named exercises and My Fitness App will map them
                     onto your body automatically.
                   </p>
                   <Link

@@ -1,53 +1,64 @@
 # My Fitness App
 
-My Fitness App is a personal workout assistant built with Next.js, Supabase,
-and Tailwind CSS. Plan your next session, track sets as you train, and see how
-your workouts are progressing. Nutrition, habits, and recovery tools support
-that routine. The Expo companion syncs Apple Health and Android Health Connect
-data to the same account.
+My Fitness App is a personal workout assistant built with Next.js, Supabase, and
+Tailwind CSS. It helps you decide what to train next, log sets during the
+session, and see what you did last time. The Expo companion syncs Apple Health
+and Android Health Connect data to the same account.
 
-Previously named LogFit. The live app may still show the previous name.
+The app was previously named LogFit. The live site may still show that name.
 
-Live demo: https://fitness.weblytics.co.za
+[Live web app](https://fitness.weblytics.co.za) ·
+[GitHub repository](https://github.com/HenryG-code/MyFitnessApp)
 
-Repository: https://github.com/HenryG-code/MyFitnessApp
+## Screenshots
 
-## Overview
+The screenshots show the redesigned web app with synthetic workout history.
 
-The current app is organised into two areas:
+| Today on a phone | Guided Workout Mode on a phone |
+| --- | --- |
+| <img src="public/screenshots/today-phone.png" width="320" alt="Today screen with the next workout, last session and Start workout button"> | <img src="public/screenshots/workout-phone.png" width="320" alt="Guided Workout Mode with the current set, last performance and weight and rep controls"> |
 
-- **Perform** — the daily performance loop: a Command Centre dashboard, guided
-  Workout Mode, a body-intelligence muscle map, progress trends, and a weekly
-  report.
-- **Lifestyle** — supporting tools: weight tracking, flexible habits, recipes,
-  meal planning, grocery lists, and suggested training plans.
+[Today on desktop](public/screenshots/today-desktop.png) ·
+[Workout Mode on desktop](public/screenshots/workout-desktop.png) ·
+[Progress on a phone](public/screenshots/progress-phone.png) · [Progress on desktop](public/screenshots/progress-desktop.png) ·
+[Eight-week workout calendar](public/screenshots/training-calendar.png) · [More on desktop](public/screenshots/more-desktop.png) ·
+[Warm-up on a phone](public/screenshots/warm-up-phone.png) · [Warm-up on desktop](public/screenshots/warm-up-desktop.png) · [Sign-in on desktop](public/screenshots/login-desktop.png)
 
-All performance insights are deterministic calculations from the user's own
-activity. No AI, paid recipe/grocery APIs, payment SDKs, or scraping workflows
-are used, and guidance is framed as fitness support, not medical advice.
+## Photo credits
 
-## Perform Screens
+The web app uses photography under the [Pexels license](https://www.pexels.com/license/).
 
-- **Today (`/dashboard`)** — the Command Centre. A readiness ring, today's
-  mission, training streak, weekly load, weekly consistency, and nutrition
-  macros. When Connected Health data exists, the strip swaps in Steps and Sleep.
-- **Train (`/workouts`)** — workout history and manual logging, plus a live
-  guided **Workout Mode** at `/workouts/live` that records a per-set breakdown.
-- **Body (`/body`)** — Body Intelligence, an interactive 3D body model
-  (three.js metaballs with matcap shading) that tints muscle groups by
-  training state; drag to spin, tap a muscle for detail. Falls back to an
-  SVG muscle map when WebGL is unavailable.
-- **Progress (`/progress`)** — long-term journey trends across weight, training,
-  habits, and consistency.
-- **Report (`/report`)** — a deterministic weekly report summarising the week's
-  activity and momentum.
+- [Anete Lusina · Strength equipment in sunlight](https://www.pexels.com/photo/16513602/)
+- [Andrea Piacquadio · Dumbbell training](https://www.pexels.com/photo/3931370/)
+- [Bohdan Hyrovych · Runner on a red track](https://www.pexels.com/photo/37718409/)
+- [Pavel Danilyuk · Group stretching](https://www.pexels.com/photo/6339336/)
+- [Prabal Pratap Singh · Meal in a ceramic bowl](https://www.pexels.com/photo/9609868/)
+
+## Find your way around
+
+- **Today (`/dashboard`)** shows the next session, the last time you trained it,
+  and one button to start or resume. Tap a date in the week strip to open its
+  logged sessions. If you have no plan, Today opens Quick log.
+- **Train (`/workouts`)** brings guided Workout Mode, Quick log, workout
+  history, training plans, the running coach, warm-ups, and the rest timer
+  together.
+- **Progress (`/progress`)** shows training time in a seven-day tile chart and workout days in an
+  eight-week calendar. It also groups strength trends, readiness and consistency,
+  the body and muscle map, weekly reports, and the full weight tracker.
+- **More (`/more`)** links to recipes, the meal planner, the grocery list,
+  habits, recovery tools, settings, and Connected Health.
+
+You can pause a guided workout and resume from Today while its browser tab
+stays open. Save the workout before reloading or closing the tab.
 
 ## Features
 
 - Supabase email/password authentication with protected app routes.
-- Command Centre dashboard with readiness scoring, daily mission, training
-  streak, weekly load classification, consistency, and nutrition macros.
-- Guided live Workout Mode with per-set logging and a built-in rest timer.
+- Today with a direct start or resume action and previous-session context.
+- Progress with readiness scoring, training streak, weekly load, consistency,
+  and nutrition summaries.
+- Guided Workout Mode with per-set entry and editing, previous exercise
+  performance, and a built-in rest timer.
 - Body Intelligence SVG muscle map driven by recent workout history.
 - Progress and weekly report screens powered entirely by user activity.
 - Weight Tracker CRUD with stats and charting, plus profile goal weight.
@@ -64,9 +75,9 @@ are used, and guidance is framed as fitness support, not medical advice.
   rate with a manual-habit fallback.
 - Settings with real profile data, avatar uploads, privacy notes, logout, and
   quick links.
-- Responsive desktop sidebar (Perform + Lifestyle groups) and a five-item mobile
-  bottom nav with a lifestyle menu sheet for secondary tools.
-- Dark, screenshot-ready `lf-*` design system built for comfortable longer use.
+- Four primary destinations on both the desktop sidebar and mobile bottom bar.
+- Pearl and ivory surfaces, espresso text, and warm coral actions with visible
+  keyboard focus.
 - PWA install support from supported desktop and mobile browsers.
 - Opt-in notification preferences with web-push background reminders and a
   generic test notification.
@@ -108,8 +119,8 @@ fetching is client-side via the browser Supabase client in
 user's rows and rely on Row Level Security as the final protection layer.
 
 The design system uses `lf-*` utility classes in `app/globals.css`
-(`lf-panel`, `lf-inset`, `lf-eyebrow`, `lf-press`, `lf-rise`, `lf-num`) with an
-ember accent (`--accent`) and semantic readiness state tokens (`--ready`,
+(`lf-panel`, `lf-inset`, `lf-eyebrow`, `lf-press`, `lf-rise`, `lf-num`) with a
+terracotta accent (`--accent`) and semantic readiness state tokens (`--ready`,
 `--caution`, `--strain`).
 
 Recipes and training-plan templates are static local TypeScript data. Meal
@@ -304,7 +315,7 @@ accounts and performs an idempotent 14-day sync keyed on
   without Connected Health.
 - Readiness prefers synced sleep and resting heart rate when available and falls
   back to manual habit data otherwise.
-- The Command Centre strip swaps in Steps/Sleep cells when data exists, and
+- The recovery and consistency summary in Progress swaps in Steps/Sleep cells when data exists, and
   Settings includes a Connected Health card (`/settings#connected-health`).
 
 The Connected Health schema is isolated in `supabase/health-schema.sql`
@@ -486,8 +497,9 @@ store payment information, or run payment webhooks.
 ## PWA Install Support
 
 My Fitness App includes a web app manifest and install metadata so supported browsers
-can install it without an app store. The Settings page includes an installation card with an `Install app` button where the browser exposes the install
-prompt, plus manual instructions for browsers that do not.
+can install it without an app store. In Settings, use the installation card
+for browser-specific instructions. It shows an `Install app` button when
+your browser supports the install prompt.
 
 - Android: Chrome menu > Install app or Add to Home Screen.
 - iPhone: Safari > Share > Add to Home Screen.
